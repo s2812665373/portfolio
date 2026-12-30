@@ -1,0 +1,705 @@
+.greenBook {
+  --jade: #306657;
+  --gold: #6f9c88;
+  --dark: #294f46;
+  color: #314f47;
+  background: #f2f5f0;
+}
+.greenBook header button:is(#home, #cover, #toc):hover,
+.greenBook footer :is(#prev, #next, b, output):hover {
+  color: #43836b;
+}
+.greenBook #track button.past:before {
+  background: #8db7a3;
+}
+.greenBook dialog,
+.greenBook #sound {
+  background: #fcfdf9;
+  color: #28463e;
+}
+.greenBook #tip {
+  background: #284a40;
+}
+.greenBook button:focus-visible {
+  outline: 2px solid #68ae92;
+}
+.greenBook .paper {
+  color: #294f46;
+  isolation: isolate;
+}
+.greenBook .paper .crop {
+  box-shadow: none;
+}
+.greenBook svg:not(header svg, [width="0"]) {
+  width: 100%;
+  height: 100%;
+  stroke: none;
+  overflow: visible;
+}
+.qbar,
+.qrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  z-index: 15;
+  font-size: 1.1cqw;
+}
+.qrow {
+  flex-wrap: wrap;
+  margin: 0.7em 0;
+  font-size: 14px;
+}
+.qbar button,
+.qrow button,
+.qbtn {
+  border-radius: 3em;
+  background: #fcfff9f5;
+  padding: 0.63em 1.18em;
+  font-weight: 520;
+  letter-spacing: 0.045em;
+  color: #294e43;
+  box-shadow: 0 0.18em 1em #102f2420;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.qbtn {
+  font-size: 1.22cqw;
+  z-index: 14;
+}
+.qbar button:hover,
+.qrow button:hover,
+.greenBook button.chosen,
+.qbtn,
+.qrow button.chosen {
+  background: #305f52;
+  color: white;
+}
+.qbtn:hover,
+.qbar button:hover {
+  scale: 1.09;
+}
+.greenBook .qbtn:hover {
+  background: #1c493d;
+}
+.greenBook .qmode {
+  font: 14px/1.7 system-ui;
+  width: min(78vw, 950px);
+  max-width: 100%;
+  margin: auto;
+}
+.greenBook #pop {
+  padding: clamp(13px, 2vw, 27px);
+  min-width: 0;
+}
+.greenBook #pop h2 {
+  color: #24483e;
+  font: 600 clamp(17px, 2vw, 24px) serif;
+}
+.greenBook input {
+  accent-color: #38795f;
+  cursor: pointer;
+  max-width: 90%;
+}
+.qmode canvas {
+  display: block;
+  width: 100%;
+  touch-action: none;
+}
+.qpic,
+.qsee,
+.qsprite {
+  transition:
+    transform 0.53s cubic-bezier(0.2, 0.8, 0.25, 1),
+    scale 0.44s,
+    filter 0.4s,
+    opacity 0.45s,
+    translate 0.45s;
+  overflow: visible;
+}
+.qpic > div,
+.qpic > canvas,
+.qsprite canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition:
+    transform 0.46s cubic-bezier(0.25, 0.85, 0.2, 1.12),
+    filter 0.4s;
+}
+.qpic:is(:hover, :focus-visible, .selected) {
+  z-index: 20;
+}
+.qpic:is(:hover, :focus-visible, .selected) > :first-child {
+  transform: scale(var(--zoom, 1.5));
+  filter: drop-shadow(0 0.28cqw 0.7cqw #1e443c44);
+}
+.qpic.round > div {
+  border-radius: 50%;
+}
+.greenBook .soft {
+  filter: grayscale(0.7);
+  opacity: 0.52;
+}
+.qcopy {
+  font: 1.17cqw/1.72 system-ui;
+  background: white;
+  color: #495850;
+  text-align: justify;
+  white-space: pre-line;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.qcopy span {
+  display: inline-block;
+  transition:
+    translate 0.3s,
+    scale 0.3s,
+    color 0.28s;
+}
+.qcopy span:hover {
+  color: #206348;
+  scale: 1.22;
+  translate: 0 -0.27em;
+}
+.qcopy span:hover + span,
+.qcopy span:has(+ span:hover) {
+  translate: 0 -0.17em;
+  color: #437862;
+}
+.qcopy small {
+  display: block;
+  font: 1cqw/1.3 Georgia;
+  color: #727e79;
+}
+.qtag {
+  position: absolute;
+  z-index: 42;
+  bottom: 7%;
+  left: 50%;
+  translate: -50%;
+  padding: 0.65em 1.35em;
+  background: #fcfff8f5;
+  box-shadow: 0 0.35em 1.5em #1835272e;
+  border-radius: 1.5em;
+  font: 500 clamp(11px, 1.4cqw, 22px) / 1.6 serif;
+  text-align: center;
+  max-width: 90%;
+  width: max-content;
+  pointer-events: none;
+  color: #204f40;
+  animation: qfade 0.38s both;
+}
+.qtip {
+  position: absolute;
+  z-index: 10;
+  translate: -50% -50%;
+  border-radius: 100%;
+  background: #fff;
+  width: 1.12cqw;
+  aspect-ratio: 1;
+  border: 0.25cqw solid #427864;
+  animation: qpulse 2.6s infinite;
+}
+.qtip:is(:hover, :focus-visible) {
+  scale: 1.45;
+  z-index: 20;
+}
+.qtip:after {
+  content: attr(aria-label);
+  position: absolute;
+  left: 50%;
+  bottom: 140%;
+  translate: -50%;
+  background: #244c42eb;
+  color: white;
+  border-radius: 2em;
+  padding: 0.38em 0.92em;
+  white-space: nowrap;
+  font: 500 1.17cqw/1.5 system-ui;
+  opacity: 0;
+  transition: 0.35s;
+  pointer-events: none;
+}
+.qtip:is(:hover, :focus-visible):after,
+.allLabels .qtip:after {
+  opacity: 1;
+}
+.qtip.east:after {
+  left: 100%;
+  translate: -100%;
+}
+.qtip.west:after {
+  left: 0;
+  translate: 0;
+}
+.qtip small {
+  display: none;
+}
+.qmap {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.qview {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  width: 100%;
+  container-type: inline-size;
+  background: #edf2ef;
+}
+.qview:active {
+  cursor: grabbing;
+}
+.qview .qtag {
+  font-size: clamp(12px, 1.6cqw, 18px);
+}
+.qstage {
+  transition: filter 0.7s;
+  transform-origin: center;
+}
+.qstroke {
+  pointer-events: none;
+  overflow: visible;
+}
+.qstroke path {
+  stroke-dasharray: 1;
+  animation: qtrace 1.6s ease both;
+}
+.qbtn.pulse {
+  animation: qpulse 2.3s infinite;
+}
+.qhero {
+  font-family: serif;
+  letter-spacing: 0.09em;
+  z-index: 10;
+  pointer-events: none;
+  color: #193f37;
+  text-shadow: 0 0 0.6em white;
+}
+.qhero h1 {
+  display: flex;
+  gap: 0.22em;
+  width: 75%;
+  margin: 0 0 0.5cqw;
+  font-size: 2cqw;
+}
+.qhero h1 svg {
+  flex: 1;
+  fill: currentColor;
+}
+.qhero small {
+  font: 1.12cqw Georgia;
+  letter-spacing: 0.32em;
+}
+.qhero p {
+  font: 600 1.55cqw serif;
+  margin: 0.5em 0;
+}
+.qmist {
+  background: radial-gradient(ellipse, #fff 3%, #fafcf9d9 35%, transparent 71%);
+  pointer-events: none;
+  transition: translate 1.8s ease-out;
+}
+.qfog {
+  pointer-events: none;
+  overflow: hidden;
+  background: #e6eeea;
+  z-index: 9;
+}
+.qsky,
+.qmist,
+.qfly,
+.qshadow,
+.qstroke,
+.qghost,
+.qpetal {
+  pointer-events: none;
+}
+.qshadow {
+  background:
+    radial-gradient(ellipse at 34% 68%, #fff4bc36, transparent 55%),
+    linear-gradient(155deg, #0639291a, transparent 70%);
+  animation: qshadow 6s alternate infinite;
+}
+.qnight {
+  background:
+    radial-gradient(ellipse at top, #d28c5659, transparent 68%), #112038;
+  pointer-events: none;
+  transition: opacity 0.65s;
+}
+.qlamp {
+  border-radius: 50%;
+  background: #fff9c4;
+  box-shadow:
+    0 0 0.55cqw 0.25cqw #ffe494aa,
+    0 0 1.2cqw 0.6cqw #ffec9240;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.qtime {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  justify-content: center;
+  z-index: 10;
+  background: #fffffff5;
+  color: #285245;
+  border-radius: 2em;
+  font: 1.12cqw system-ui;
+  box-shadow: 0 0.2em 0.9em #172e231a;
+}
+.qtime input {
+  width: 65%;
+  height: 1em;
+}
+.qflower {
+  aspect-ratio: 1.6;
+  position: relative;
+  width: 15cqw;
+  margin: auto;
+}
+.qflower i {
+  position: absolute;
+  left: 35%;
+  bottom: 10%;
+  width: 30%;
+  height: 80%;
+  transform-origin: 50% 95%;
+  border: 1px solid #3a705e;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(45deg, #6fa895ed, #f3fbf1ed);
+  transform: rotate(var(--a)) skew(-12deg, -12deg);
+  animation: qBloom 1.65s ease both;
+}
+.qend {
+  background: radial-gradient(ellipse, #fcfff9 5%, #f7fbf3ee 54%, #d8e8deba);
+  backdrop-filter: blur(7px);
+  z-index: 50;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font: 1.55cqw serif;
+}
+.qend h2 {
+  font: 600 2.5cqw serif;
+  letter-spacing: 0.08em;
+  margin: 1.5em 0 0.45em;
+}
+.qend p {
+  margin: 1.6em 0 2em;
+}
+.qend .qbar {
+  font-size: 1.32cqw;
+}
+.qpoints .qtip {
+  width: 1.6cqw;
+  border-color: white;
+  background: #346853;
+}
+.qpoints .qtip:after {
+  font-size: 1.85cqw;
+}
+.qpoints.allLabels .qtip:after {
+  font-size: 1.58cqw;
+}
+.qfigure {
+  cursor: pointer;
+  z-index: 4;
+  filter: drop-shadow(0.2cqw 0.32cqw 0.15cqw #32251b32);
+}
+.qfigure:hover {
+  scale: 1.12;
+}
+.qfigure .limb {
+  animation: qwalk 0.68s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.qfigure .other {
+  animation-direction: alternate-reverse;
+}
+.qfigure .wheel {
+  animation: qwheel 1.45s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.qfigure:hover .hello {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: qwave 0.5s ease infinite alternate;
+}
+.qplant {
+  border-radius: 50%;
+  box-shadow: 0 0 0.3cqw 0.25cqw #fff8;
+  background: #76af8b99;
+  pointer-events: none;
+}
+.qslip {
+  background: #fbfcf8;
+  box-shadow: 0 0.3cqw 1cqw #1c40312e;
+  padding: 1.3cqw;
+  z-index: 36;
+  pointer-events: none;
+  font: 1.25cqw/1.7 serif;
+  border-left: 0.32cqw solid #80a794;
+}
+.qbox {
+  transition:
+    scale 0.38s,
+    box-shadow 0.4s;
+}
+.qbox:hover {
+  z-index: 8;
+  scale: 1.075;
+  box-shadow: 0 0.22cqw 1.45cqw #27423830;
+}
+.qgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 9px;
+}
+.qgrid button {
+  padding: 9px;
+  border-radius: 6px;
+  background: #e2eee7;
+}
+.qgrid button:hover {
+  background: #b4d8bf;
+}
+.greenBook .qrow button {
+  font-size: 13px;
+}
+.qcap {
+  text-align: center;
+  color: #506a60;
+  font-size: 13px;
+}
+.qcap a {
+  color: inherit;
+}
+.qread {
+  display: none;
+}
+@keyframes qfade {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+  }
+}
+@keyframes qtrace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes qpulse {
+  50% {
+    scale: 1.12;
+    box-shadow: 0 0 0 0.4cqw #7cb69e55;
+  }
+}
+@keyframes qwalk {
+  from {
+    rotate: -18deg;
+  }
+  to {
+    rotate: 21deg;
+  }
+}
+@keyframes qwave {
+  to {
+    rotate: -120deg;
+  }
+}
+@keyframes qwheel {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes qshadow {
+  to {
+    translate: 12% -6%;
+    opacity: 0.4;
+  }
+}
+@keyframes qBloom {
+  from {
+    opacity: 0;
+    transform: rotate(-42deg) scale(0.1);
+  }
+}
+@media (orientation: portrait) {
+  .greenBook main:not(.large) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3vh;
+    overflow: auto;
+  }
+  .greenBook main:not(.large) .paper {
+    width: 100%;
+    flex-shrink: 0;
+  }
+  .greenBook main:not(.large) .qread {
+    display: block;
+    width: 90vw;
+    text-align: center;
+  }
+  .qread h2 {
+    font: 600 23px serif;
+  }
+  .greenBook #track {
+    display: flex;
+  }
+  .greenBook footer {
+    font-size: 11px;
+    gap: 7px;
+  }
+  .greenBook .qbtn {
+    font-size: 1.65cqw;
+  }
+  .greenBook #pop {
+    padding: 12px;
+  }
+  .greenBook .qmode {
+    width: 85vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .greenBook * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.qbox .era > div {
+  filter: grayscale(1);
+}
+.qbox .era:hover > div {
+  filter: none;
+}
+.qfocus:hover {
+  background: #6695803d;
+  border-radius: 0.5cqw;
+}
+.qpic.onLight canvas {
+  filter: sepia(0.7) drop-shadow(0 0 0.8cqw #f5bc3f) brightness(1.12);
+}
+.greenBook .qmode select {
+  color: #245742;
+  font: 14px system-ui;
+}
+.page38 .qpic > canvas {
+  object-fit: fill;
+}
+.qflow,
+.qparam {
+  font-size: 1.04cqw;
+  color: #406459;
+}
+.qparam {
+  text-align: left;
+  background: white;
+}
+.qflow:hover,
+.qparam:hover {
+  scale: 1.1;
+  color: #216955;
+  font-weight: 650;
+  z-index: 13;
+}
+.page39 .qmap .qtag {
+  font-size: 1.92cqw;
+}
+.qsource {
+  position: absolute;
+  bottom: 1.25%;
+  left: 1.45%;
+  z-index: 38;
+  letter-spacing: 0.12em;
+  padding: 0.32em 0.88em;
+  font: 1.05cqw system-ui;
+  background: #fffefaed;
+  border: 1px solid #bdd1c9;
+  color: #395b52;
+  border-radius: 3em;
+}
+.qsource:hover {
+  background: #2f6252;
+  color: white;
+  scale: 1.09;
+}
+.qfigure.old:hover svg > g > circle:first-child {
+  fill: #f8c198;
+}
+.greenBook .qmode .qtip {
+  animation: none;
+}
+.qfigure.kid svg {
+  animation: qtrot 0.48s ease-in-out alternate infinite;
+}
+@keyframes qtrot {
+  to {
+    translate: 0 -0.35cqw;
+  }
+}
+@media (orientation: portrait) {
+  .greenBook main.large {
+    display: flex;
+    overflow: auto;
+    align-items: start;
+  }
+  .greenBook main.large .paper {
+    width: 1050px;
+    margin: auto;
+    flex-shrink: 0;
+  }
+  .greenBook .qread .qrow button {
+    font-size: 14px;
+  }
+  .greenBook main:not(.large) .qtag {
+    font-size: 10px;
+  }
+}
+.qhero h1 {width:14.25cqw;gap:.32cqw;margin-bottom:.2cqw}
+.qhero h1 svg {display:block;width:100%}
+.qhero small {font:1.14cqw Georgia;letter-spacing:.17em}
+.qhero p {font-size:1.37cqw;letter-spacing:.085em;margin-top:.36em}
+.page38 .treeSeat {background:transparent!important}
+.treeSeat:not(:hover,:focus-visible) canvas {opacity:0}
+.page39 .qparam,.page39 .qflow {background:none;overflow:visible}
+.page39 .qparam:hover,.page39 .qflow:hover {filter:contrast(1.2);z-index:12}
+.originalActor {isolation:isolate;overflow:visible;transition:scale .38s,opacity .7s}
+.originalActor .crop {pointer-events:none}
+.sceneLights {mix-blend-mode:screen;transition:opacity .65s;pointer-events:none}
+.sceneLights .rim {border-radius:50%;background:#fff7d8;box-shadow:0 0 .8cqw .25cqw #ffdf93cc,0 .6cqw 2cqw .5cqw #ffd99d70}
+.sceneLights .cone {background:radial-gradient(ellipse at top,#ffde9980,transparent 72%);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);mask-image:linear-gradient(90deg,transparent,#000 42% 58%,transparent)}
+.sceneLights .pool {background:radial-gradient(ellipse,#ffe5ad86,transparent 70%)}
+.greenBook .qmode.qcompact {
+  width:min(54vw, 72vh, 640px) !important;
+}
+.greenBook #pop:has(.qcompact) {padding:clamp(14px,1.5vw,21px)}
+.greenBook #pop:has(.qcompact) h2 {font-size:clamp(16px,1.5vw,20px);margin-bottom:12px}
+.greenBook .qcompact canvas {height:min(34vh,39vw) !important}
+.greenBook .qcompact .qview {max-width:100%}
+.greenBook .qcompact .qrow button {font-size:13px;padding:.47em .96em}
+@media(max-width:760px) {
+  .greenBook .qmode.qcompact {width:81vw !important}
+  .greenBook .qcompact canvas {height:min(36vh,57vw) !important}
+}
+.qflowRow {z-index:14}
+.qflowInfo:not([hidden]) {
+  display:grid;gap:.25em;position:absolute;top:110%;transform:translateX(-50%);
+  width:max-content;max-width:58%;padding:.85em 1.18em;border-radius:.85em;
+  color:#284a40;background:#fffffc;box-shadow:0 .32em 1.7em #132d2630;
+  pointer-events:none;font:clamp(12px,1.27cqw,18px)/1.55 system-ui;
+}
+.qflowInfo strong {color:#427964}
+@media(max-width:600px) {
+  .qflowInfo:not([hidden]) {left:50%!important;max-width:98%;font-size:11px}
+}
+
+.qhero h1 svg path {stroke:currentColor;stroke-width:13;stroke-linejoin:round;stroke-linecap:round}

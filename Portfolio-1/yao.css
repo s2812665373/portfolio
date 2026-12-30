@@ -1,0 +1,273 @@
+.yaoBook{--dark:#345e60;--gold:#91aeb0;background:#f4f4ef;color:#334d4c}
+.yaoBook #sound,.yaoBook dialog{background:#fffef9;color:var(--dark)}
+.yaoBook #track button.past:before{background:#82a6a7}
+.yaoBook :is(header,footer) button:hover{color:#3d898b}
+.yaoBook #prev,.yaoBook .page44~footer #next{font-size:15px}
+.yaoBook #prev[aria-label="上一页"]{font-size:23px}
+.yaoBook .paper{color:var(--dark)}
+.arpage{font:1.15cqw/1.72 'PingFang SC','Microsoft Yahei',sans-serif;color:#777976!important;--dark:#3c5956}
+.arBtn,.arMini,.arTextBtn{position:relative;z-index:7;font:13px/1.6 system-ui;border-radius:3em;background:var(--dark);color:white;padding:.47em 1.17em;box-shadow:0 .3em 1em #41352620;white-space:nowrap}
+.arpage .arBtn{font-size:1.21cqw;translate:var(--mx,0px) var(--my,0px)}
+.arBtn:hover,.arMini.sel,.arMini:hover{background:#ae7753;color:white;scale:1.06}
+.arMini{color:var(--dark);background:#f2efe6;padding:.34em .85em;box-shadow:none}
+.arTip{z-index:40;display:table;white-space:nowrap;padding:.45em 1.2em;background:#304742ea;color:white;border-radius:2em;translate:-50% -50%;width:max-content!important}
+.arHit,.arCut,.arMotif,.arPerson{z-index:3;overflow:visible}
+.arIntro,.arTxt,.arBlank,.arEn,.arEng,.arEssay,.arUse,.arLab{background:#fff}
+.arIntro{font-size:1.19cqw;line-height:1.78;text-align:justify}
+.arIntro p{margin:.45em 0 1em;text-indent:2em}
+.arIntro span,.arTxt span{display:inline-block;transition:.24s;transform-origin:bottom;background:white}
+.arEn{font:1.03cqw/1.68 Georgia;white-space:pre-line;display:grid;place-items:center;text-align:center}
+.arNum,.arTitle,.arBrush,.arRow,.arLeaves{pointer-events:none}
+.arVeil{background:linear-gradient(white,#e9f6fc 75%,#e6f3fa);animation:vanish 1.3s 1.6s both}
+.arFog{pointer-events:none;background:radial-gradient(ellipse at 40% 52%,white,transparent 80%),linear-gradient(25deg,#fff9,#fff4,#fff9);animation:vanish 2.85s both;z-index:9}
+@keyframes vanish{to{opacity:0;scale:1.09}}
+.arSilk,.arBottle,.arOrb,.arPatch{transition:scale .5s,translate .5s,filter .7s}
+.arSilk{overflow:hidden;mask-image:linear-gradient(#000 72%,transparent)}
+.arKaleido,.arImage,.arInner{display:block;position:absolute;inset:0;transition:.62s;pointer-events:none}
+.arKaleido{opacity:0;background:var(--pat);aspect-ratio:1;top:19%;height:auto;bottom:auto;overflow:hidden;mask-image:radial-gradient(#000 41%,transparent 72%)}
+.arKaleido i{position:absolute;inset:0;background:var(--pat)}
+.arSilk.chosen,.arPatch:hover{filter:saturate(1.26) contrast(1.04)}
+:is(.arSilk,.arPatch):hover .arKaleido{opacity:.89;transform:rotate(var(--shift,0deg))}
+:is(.arSilk,.arPatch):hover i{animation:geo 5s ease-in-out infinite alternate}
+@keyframes geo{50%{scale:1.32;rotate:calc(var(--j)*14deg)}to{scale:1.19;rotate:calc(var(--j)*45deg)}}
+.arImage{overflow:hidden}
+.arImage:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--shine,40%) 23%,#fff9,transparent 32%);opacity:0;transition:.4s}
+.arCut:hover .arImage:after{opacity:1}
+.arBottle.chosen,.arMountainPot:hover,.arPart:hover,.arFloat:hover{scale:1.35;translate:0 -2.28cqw;filter:drop-shadow(0 .9cqw .7cqw #394b5830);z-index:6}
+.arBottle:after{content:'';position:absolute;inset:0 4% 44%;border-radius:14%;background:radial-gradient(ellipse at var(--shine,40%) 30%,#fffc,transparent 36%);opacity:0;pointer-events:none}
+.arBottle.chosen:after{opacity:.48}
+.focusing :is(.arSilk,.arBottle):not(.chosen){filter:saturate(.4)}
+.arOrb,.arDot{border-radius:100%;animation:orb 3s infinite alternate}
+@keyframes orb{to{scale:.85;opacity:.75;box-shadow:0 0 0 .31em #dfd8c64a}}
+.arOrb.chosen,.arDot[aria-pressed=true],.arDot:hover{outline:1px solid #486765;outline-offset:3px;animation:none}
+.arDesc{font:1.28cqw serif;letter-spacing:.1em;text-align:right;line-height:4}
+.mistField{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:blur(2px) drop-shadow(0 0 3px #b5cbd066);z-index:4}
+.arFlying,.arWrap,.arBloom{background:var(--pat);z-index:16;pointer-events:none}
+.arPanel{width:min(58vw,620px,81vh);min-width:min(290px,77vw);color:#48615d;container-type:inline-size}
+.arMark{font:12px Georgia;color:#977c59}.arName{font:500 23px serif!important;margin:8px 0 17px!important}
+.arStory{padding:.8em 0;color:#62655e;line-height:1.85;font-size:14px}
+.arSwatch{aspect-ratio:1;background:var(--pat)}
+.arPanel>.arSwatch{width:min(44vh,75%);margin:auto}
+.arFlex,.arColors{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px;font-size:12px}
+.arColors{gap:13px;padding:6px}.arValue{min-width:10em}.arDot{width:20px;height:20px}
+.arStudio{display:grid;grid-template-columns:57% 43%;align-items:center;background:linear-gradient(120deg,#efe8de,#e2eeed);transition:background 1s}
+.arStudio.active{background:linear-gradient(125deg,#eed3b3,#faf2df)}
+.arSpace{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;height:min(40vh,37vw)}
+.arSpace canvas{display:block;width:100%;height:100%;cursor:grab}.arSpace canvas:focus{outline:0}
+.arDevice{position:relative}.arDevice .arSpace{height:55cqw}
+.arAside{padding:8px 15px 8px 0}.arTime{font:5.2cqw Georgia;margin:.25em 0}
+.arInstruction{font-size:clamp(11px,2.3cqw,15px)}.arDial{width:100%;accent-color:#48615d;margin:14px 0;cursor:ew-resize}
+.arOilList{display:block;margin-top:8px;border:1px solid #899c93;border-radius:4px;padding:4px;background:transparent;color:inherit}
+.arGrip,.arPipette{position:absolute;touch-action:none;cursor:grab;z-index:4}
+.arGrip{inset:47% 31% 42%;cursor:ew-resize}
+.arGrip[data-step="0"]{inset:10% 29% 54%;cursor:grab}
+.arGrip[data-step="3"]{inset:0 55% 50% 0;cursor:grab}
+.arGrip:is([data-step="1"],[data-step="5"]){display:none}
+.arPipette{width:4%;height:19%;background:linear-gradient(#39372d 38%,#ae8449 39% 58%,#ffffffa9 59%);top:18%;left:63%;rotate:25deg;border-radius:30%}
+.arOilDrop,.arDroplet,.arFalling{border-radius:100%;background:#e0a74b;animation:drip .86s both;z-index:8;pointer-events:none}
+.arOilDrop,.arDroplet{width:2%;height:4%;position:absolute;top:27%;left:50%}
+@keyframes drip{from{scale:.1;opacity:0}55%{opacity:1}to{translate:0 7cqw;opacity:0}}
+.wet:after{content:'';position:absolute;inset:40% 39% 57%;border-radius:50%;background:#c5995566;pointer-events:none;animation:vanish 2s both}
+.arEvolve{position:relative;aspect-ratio:1;width:min(60%,37vh);margin:5% auto}
+.arEvolve>*{position:absolute;inset:0}.stages{justify-content:space-between;margin:0}
+.arFrame{border:1px dashed #b6b0a2;pointer-events:none;z-index:6;animation:trace 1.45s both}
+@keyframes trace{from{clip-path:polygon(50% 50%,50% 0,50% 0,50% 0,50% 0,50% 0,50% 0)}50%{clip-path:polygon(50% 50%,50% 0,100% 0,100% 100%,50% 100%,50% 100%,50% 100%)}to{clip-path:polygon(50% 50%,50% 0,100% 0,100% 100%,0 100%,0 0,50% 0)}}
+.blind,.arMeasure{z-index:5;pointer-events:none}.blind{animation:vanish 1.32s both}
+.arEng,.arEssay small,.arUse small,.arLab small{display:block;font:1.04cqw/1.35 Georgia;color:#a1a49e}
+.arConcept,.arPrinciple{font-size:1.02cqw;line-height:1.42}
+.arMotif,.arPerson{mix-blend-mode:multiply}.arMotif:hover{scale:1.28}.arMotif:hover:after{display:none}
+.arPatch{background:var(--pat);z-index:3;overflow:hidden;touch-action:none}
+.arPatch .arKaleido{opacity:1;inset:0;mask-image:none}
+.arPatch:hover,.arPatch:active{scale:1.6;z-index:7;box-shadow:0 8px 18px #0002}
+.arPatch:nth-last-child(1){transform-origin:bottom}
+.arpage:has(.arPatch:hover) .arPatch:not(:hover){filter:grayscale(.75)}
+.arPlan{cursor:pointer}.arPlan .arSpace{height:100%;background:white;pointer-events:none;opacity:0;transition:opacity .75s}
+.arPlan.in .arSpace{opacity:1}.arPart:hover{scale:1.5;translate:0 -.5cqw}.part0:hover .arImage,.part2:hover .arImage,.arFloat:hover .arImage{transform:perspective(260px) rotateY(15deg) rotate(var(--tilt,-7deg))}
+.softHover:hover{background:#669e9020}
+.arMat:hover{scale:2;z-index:8}.arGlow{background:#ffd88d70;opacity:0;pointer-events:none;border-radius:40%;transition:.3s}
+.arLens{width:9cqw!important;height:9cqw!important;border-radius:50%;box-shadow:0 5px 18px #0003;border:3px solid #fff;pointer-events:none;z-index:9}
+.arTint{mix-blend-mode:color;transition:.3s;border-radius:8% 8% 40% 42%/6% 6% 17% 18%}
+.arLab{padding:0 .7cqw}.arRatio{display:flex;align-items:center;gap:.7cqw;width:100%;height:16.2%;font-size:1.1cqw}
+.arRatio svg{width:3.2cqw;height:3.2cqw;rotate:-90deg}.arRatio i{flex:1;height:1.3cqw;transform-origin:left}
+.arRatio.sel,.arRatio:hover{color:#203d32;background:#faf6ed}
+.arSection{position:relative;background:#e1edea;height:46cqw;display:flex;justify-content:space-evenly;align-items:center;text-align:center;margin-bottom:12px}
+.arTank{width:28%;height:65%;border-radius:12%;border:2px solid #fff;background:#f9faf844;position:relative;overflow:hidden}
+.arTank i,.arTank b,.arTank em{position:absolute;inset:60% 0 0;background:#e5b865}.arTank b{inset:49% 0 38%;background:repeating-linear-gradient(90deg,#555 0 1px,#fff 1px 8px)}
+.arTank em{inset:44% 37% 47%;background:#756442}.on .arTank em{animation:shake .09s infinite alternate}.on .arTank i{animation:shake 1.6s infinite alternate}.on .arTank b{animation:roll 3s linear infinite}
+@keyframes shake{to{translate:0 -3px;rotate:4deg}}@keyframes roll{to{background-position:80px 0}}
+.arPaperWash{z-index:5;pointer-events:none;background:radial-gradient(ellipse,#fbfaf7,#fffdf3);animation:vanish 2.4s both}
+.arHills{background:radial-gradient(ellipse,#82968c33,transparent 70%);clip-path:polygon(0 17%,24% 5%,50% 27%,67% 18%,99% 51%,100% 62%,0 60%);transition:.65s;pointer-events:none}
+.arGhost{background:var(--pat);opacity:0;pointer-events:none;transition:.45s;mask-image:radial-gradient(black,transparent 70%)}
+.arMountainPot{transition:.48s}.arMountainPot:hover{scale:1.45;translate:0 -1cqw}
+.arBird .arImage{animation:wing 2.7s infinite alternate;transform-origin:center}
+@keyframes wing{to{scale:1 .78;rotate:-5deg}}
+.arLeaves{z-index:1;opacity:.21;pointer-events:none;transform-origin:bottom right;animation:sway 7s infinite alternate}
+@keyframes sway{to{rotate:6deg}}
+.arEssay{padding:2.2cqw 2.6cqw 1cqw 1.8cqw;line-height:1.55;font-size:1.12cqw}
+.arSub,.arUse strong,.arStatement{font:500 1.45cqw/1.4 serif;color:#52675e}
+.arSub:before,.arStatement:before,.arUse strong:before{content:'●';margin-right:.65em;font-size:.75em;color:#809689}
+.arEssay p{margin:.45em 0}.arPair{display:grid;grid-template-columns:57% 43%;margin:1.85cqw 0;gap:.5cqw}
+.arSense>div{line-height:1.85}.arPlant,.arTable>div{display:grid;grid-template-columns:28% 36% 36%;width:100%;border-top:1px solid #ddd;padding:.25cqw 0;text-align:left}
+.arTable>div{display:block;color:#888}.arPlant:hover{scale:1.06;background:#fff7e4}
+.arSample{background:#fffcf1;display:flex;align-items:center;gap:1cqw;box-shadow:0 6px 22px #0002;z-index:8;padding:1cqw;white-space:pre-line;pointer-events:none}
+.arBotany svg{width:10cqw;height:15cqw;stroke:none}
+.arFrags{display:grid;grid-template-columns:1fr 1fr;gap:1cqw;margin:1.25cqw 0 2cqw}
+.arScent{color:#476359;text-align:left}.arScent:hover{translate:.5cqw 0}
+.arSeason{pointer-events:none;overflow:hidden;z-index:4}.arSeason i{position:absolute;background:#8db29b;top:-7%;width:1.3cqw;height:2.4cqw;border-radius:90% 0;animation:leaves 5s linear infinite}
+.season1 i{filter:blur(8px);background:#fff;width:7cqw;height:10cqw}.season2 i{background:#f6bfd4;border-radius:90% 65%}.season3 i{background:#fdc360;filter:blur(5px)}
+@keyframes leaves{to{translate:65px 52cqw;rotate:267deg}}
+.arFlow{display:grid;grid-template-columns:repeat(4,1fr);gap:1.7cqw 1cqw;margin-top:1.7cqw;position:relative;z-index:2}
+.arNode{position:relative;animation:enter .66s backwards;font-size:1.06cqw}.arNode:not(:nth-child(4n)):after{content:'→';position:absolute;left:98%;color:#94ac9e;animation:trace 1.2s backwards;animation-delay:inherit}.arNode:nth-child(4n):not(:last-child):after,.arNode:nth-child(4n+1):not(:nth-last-child(4)){content:'↓';position:absolute;top:100%;left:50%}
+.arNode:last-child{color:#375746;font-weight:700}.arNode:hover{scale:1.15}.arFlow:has(:hover) .arNode:not(.related){opacity:.32}.related{color:#3d7466}
+.arUse{padding:.35cqw 1.2cqw;font-size:1.18cqw;line-height:1.65}.arUse p,.arUse ol{margin:.52cqw 0}.arUse ol{padding-left:2.3em}.arUse strong{display:block;margin-top:.48cqw}
+.arSceneButton,.arPack,.arStrip{z-index:3;transition:.65s cubic-bezier(.24,.83,.24,1.18);overflow:hidden}
+.arSceneButton:hover{scale:1.5;z-index:9;box-shadow:0 8px 40px #0003}.arSceneButton:nth-child(odd){transform-origin:90% center}
+.arSceneButton:hover .arInner{scale:1.13;transition:3s}.arpage:has(.arSceneButton:hover) .arSceneButton:not(:hover){filter:grayscale(.76)}
+.arScene{position:relative;overflow:hidden}.arInner{position:absolute}.arSun{position:absolute;inset:-15%;background:linear-gradient(124deg,transparent 35%,#ffeece45,transparent 56%);animation:lightwash 7s infinite alternate}
+.scene1 .arSun{background:repeating-linear-gradient(67deg,transparent 0 20%,#59381730 25%,transparent 26% 40%);filter:blur(6px);animation:sway 4s infinite alternate}
+.scene3 .arSun{background:radial-gradient(circle,#fffdc655,transparent 34%)}.shine{filter:brightness(1.24)}
+@keyframes lightwash{from{translate:-20% 0}to{translate:32% 9%}}
+.arStill{aspect-ratio:1;max-height:54vh;margin:auto}
+.arPerson:hover{scale:1.8}.arPerson .arImage{transform-origin:bottom}
+.arPack:hover{scale:1.38;z-index:7;box-shadow:0 5px 22px #30201450}.arPack:after{content:'';position:absolute;inset:0 0 0 79%;background:var(--pat);scale:0 1;transition:.5s}.arPack:hover:after{scale:1}
+.arRail{width:200%;height:100%;display:flex;animation:weave 23s infinite linear;pointer-events:none}.arStrip:nth-child(odd) .arRail{animation-direction:reverse}.arRail i{width:50%}
+.arStrip:hover{scale:1 1.7;z-index:6}.arStrip:hover .arRail{animation-play-state:paused}
+@keyframes weave{to{translate:-50% 0}}
+.arEgg:after{content:'';position:absolute;top:47%;left:36%;background:#e2b650;width:8%;height:14%;border-radius:50%;scale:0;transition:.6s}.arEgg:hover:after{scale:1}
+.arBloom{border-radius:100%;animation:bloom 1.6s both}.arFlash{background:#ffe9a4;animation:vanish .79s both;mix-blend-mode:screen;pointer-events:none}
+@keyframes bloom{from{scale:.1}to{scale:9;opacity:0;rotate:90deg}}
+.arBreath{animation:orb 2.6s alternate infinite}
+.arEx{background:linear-gradient(125deg,#fffefa,#f7f5f0 55%,#f9f7f1)!important;color:#485a53!important}
+.arExTitle{font:500 2.45cqw/1.6 serif;letter-spacing:.045em}.arExTitle small,.arStatement small{font:1.19cqw Georgia;display:block;color:#87918b;letter-spacing:.065em}
+.arExTitle:before{content:'';position:absolute;left:0;top:7.5cqw;width:91cqw;height:1px;background:#d7d5ca}
+.arExDots{display:flex;justify-content:space-between;align-items:center}.arExDots button{width:2.05cqw;height:2.05cqw}
+.arShowcase,.arVisit{overflow:hidden;position:relative;background:radial-gradient(ellipse at 58% 35%,#fffdf4,transparent 56%),linear-gradient(#dce5df,#f0eadc 65%,#e6dbc9)}
+.arShowcase:before,.arVisit:before{content:'';position:absolute;inset:20% 0;background:#b3c5ba55;clip-path:polygon(0 5%,14% 39%,26% 22%,53% 53%,76% 30%,96% 12%,100% 8%,100% 60%,0 60%)}
+.arShowcase .arSpace,.arVisit .arSpace{height:100%}
+.arExCaption,.arPlace,.arExControl{position:absolute;z-index:6}
+.arExCaption{left:4%;top:4%;font:1.38cqw serif;color:#455a52}
+.arExControl{bottom:4%;right:4%;display:flex;gap:.7cqw}.arExControl button+button{background:#ffffffe0;color:#48615d}
+.arExRail{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:.2cqw .6cqw}
+.arTile{position:relative;display:flex;align-items:center;font:1.1cqw serif;text-align:left;white-space:nowrap}
+.arTile:first-child{grid-column:1/3;justify-content:center;gap:1cqw}
+.arPhoto{aspect-ratio:1;background-image:url(./atelier/collection.png);background-size:300% 300%;background-repeat:no-repeat}
+.arTile .arPhoto{height:8.8cqw;transition:.45s;mask-image:radial-gradient(ellipse,#000 54%,transparent 72%);mix-blend-mode:multiply;filter:hue-rotate(var(--hue,0deg))}
+.arTile:hover .arPhoto{scale:1.28;translate:0 -.55cqw}.arTile:hover{color:#a35c2c;z-index:5}
+.arStatement{border-top:1px solid #c4cdc5;padding-top:.95cqw;font-size:1.54cqw}
+.arStatement small{font-size:1.03cqw;display:inline;margin-left:1.2cqw;letter-spacing:.015em}
+.arStatement p{font:1.12cqw/1.65 system-ui;margin:.6cqw 0;color:#68736e;text-align:justify}
+.arNav{position:absolute;bottom:3.2%;left:0;right:0;display:flex;gap:3.3cqw;justify-content:center}.arTextBtn{padding:0;font-size:1.26cqw;background:none;color:#39564e;box-shadow:none}.arTextBtn:hover{scale:1.1;color:#a35c2c}
+.arWish{background:#fffef4f3;display:grid;place-content:center;z-index:11;text-align:center}.arWish .arSwatch{position:absolute;left:42%;top:17%;width:16%;clip-path:polygon(50% 0,62% 22%,85% 15%,78% 38%,100% 50%,78% 62%,85% 85%,62% 78%,50% 100%,38% 78%,15% 85%,22% 62%,0 50%,22% 38%,15% 15%,38% 22%)}
+.arWish h2{font:2.3cqw serif;margin:5cqw 0 3cqw}.arWish .arNav{bottom:20%}
+.arTour{width:min(84vw,1100px)}.arVisit{height:min(56vh,50vw)}.arPlace{top:5%;right:4%;border-radius:34px;padding:5px 15px;background:#fff9;cursor:pointer;font-size:13px}
+.arJoystick{position:absolute;bottom:7%;left:4%;width:54px;height:54px;text-align:center;border-radius:100%;background:#fff9;cursor:move;font-size:33px;z-index:8}
+.arDisplay{height:52cqw;position:relative;perspective:1200px;display:grid;place-items:center;background:linear-gradient(145deg,#f2e8db,#fff9ee);overflow:hidden}
+.arFan{position:relative;width:90%;height:70%;perspective:780px}
+.arCard{position:absolute;top:18%;left:34%;width:32%;aspect-ratio:1;transform-style:preserve-3d;transition:.7s;transform:translateX(calc(var(--ord)*36%)) rotate(calc(var(--ord)*9deg)) rotateY(var(--flip,0deg))}
+.arFan:hover .arCard{transform:translateX(calc(var(--ord)*55%)) rotate(calc(var(--ord)*13deg)) rotateY(var(--flip,0deg))}
+.arCard.flipped{--flip:180deg;z-index:4}.arCard:hover{z-index:5;scale:1.17}
+.arCard>*{position:absolute;inset:0;backface-visibility:hidden;box-shadow:0 1cqw 2cqw #46362844;border:1px solid #dbc589}
+.arReverse{background:#fff7e7;white-space:pre-line;display:grid;place-content:center;transform:rotateY(180deg);font:2.3cqw/1.7 serif;border:1cqw solid var(--ink)}
+.arSwing,.arBook,.arBag{position:relative;height:46cqw;aspect-ratio:1;transition:.85s;transform-origin:50% 12%;transform-style:preserve-3d}
+.arSwing:hover{translate:0 -2cqw}.arSwing.other{transform:rotateY(180deg)}.arSwing>*{position:absolute;inset:0;backface-visibility:hidden}
+.arSwing .arSwatch{transform:rotateY(180deg);border-radius:30% 30% 20% 20%;display:grid;place-content:center}.arSwing b{background:#f6eee0;padding:5px}
+.arBook .arPhoto{inset:0;position:absolute}.arMetal,.arStar{position:absolute;font:18cqw/1 Georgia;top:35%;left:33%;color:#836127;opacity:0;transition:.8s}
+.arStar{filter:blur(1.3px)}.arBook.cast .arStar{opacity:.53;translate:6cqw 4cqw}
+.arMetal{background:linear-gradient(120deg,#795420,#ffe9a3,#b28646);background-clip:text;color:transparent}.arBook:hover .arMetal,.arBook.cast .arMetal{opacity:1;translate:0 -14cqw}
+.arDrawer{position:relative;width:63%;height:52%;box-shadow:0 2cqw 4cqw #402d2638}
+.arDrawerLid,.arBottles{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-evenly;background:linear-gradient(110deg,#e7c4a0,#fbebd2,#ceae8d);transition:.78s}
+.arDrawerLid{font:3cqw serif;color:#7d654a}.arBottles{border:1.2cqw solid #c19973;background:#f1dfc4}
+.pulled .arBottles{translate:0 36%}.pulled .arDrawerLid{translate:0 -65%}
+.arVial{width:12%;height:48%;background:var(--pat);border-top:1.6cqw solid #78491d;border-bottom:1.2cqw solid #723e14;border-radius:17%;position:relative;box-shadow:inset -1cqw 0 1.5cqw #30251666;transition:.47s}
+.arVial:before{content:'';position:absolute;left:20%;width:60%;height:5cqw;top:-6cqw;background:linear-gradient(#fff 50%,#c59856 51%);border-radius:90% 90% 0 0}
+.pulled .arVial{translate:0 14%}.arVial:hover{scale:1.19}
+.arBag>*{position:absolute;inset:0}.arBag .arPhoto{transform:translateZ(6cqw)}
+.bagSide{background:var(--pat);width:12cqw;left:17cqw;transform:rotateY(90deg) translateZ(23cqw)}.bagSide.second{transform:rotateY(-90deg) translateZ(23cqw)}.bagBack{transform:rotateY(180deg) translateZ(6cqw);background:linear-gradient(#fffbf0,#ede5d5,#adbbb1);display:grid;place-items:center;font:3cqw serif}
+.arFold{display:flex;width:90%;perspective:700px}.arLeaf{width:20%;background:#fffbef;height:35cqw;padding:1cqw;position:relative;font:2.2cqw serif;transition:.65s;box-shadow:0 1cqw 2cqw #0002}
+.arLeaf .arSwatch{height:10cqw;margin:1cqw auto}.arLeaf small{font:1.7cqw/1.55 system-ui;display:block;margin-top:1cqw}
+.arFold:not(.unfold) .arLeaf{rotate:y 68deg}.arFold:not(.unfold) .arLeaf:nth-child(even){rotate:y -68deg}
+.arFold:not(.unfold):hover .arLeaf{rotate:y 45deg}.arLeaf.reading{scale:1.11;z-index:3}
+.arGiftBox{position:relative;width:55%;height:72%;perspective:700px;background:#dfc6a7;box-shadow:0 2cqw 3cqw #31221444}
+.arMagLid,.arPaperFlap,.arCompartments{position:absolute;inset:0;transition:1s;transform-origin:top;overflow:hidden}
+.arMagLid .arPhoto{height:100%;width:100%;background-size:300% 300%}
+.arPaperFlap{background:var(--pat);opacity:.94;transition-delay:.32s}.reveal .arMagLid{transform:rotateX(112deg);opacity:0;pointer-events:none}.reveal .arPaperFlap{transform:rotateX(130deg);opacity:0;pointer-events:none}
+.arCompartments{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:1cqw;padding:1.4cqw}
+.arPiece{position:relative;background:#fff;scale:.6;transition:.65s}.arPiece .arPhoto{width:100%;height:100%}.reveal .arPiece{scale:1}.reveal .arPiece:hover{scale:1.21;z-index:5}
+@media(max-width:700px){.arPanel{width:77vw}.arBtn,.arMini,.arStory{font-size:11px}.arPanel .arFlex{gap:4px}.arPanel .arName{font-size:18px!important}.arColors{font-size:10px;gap:8px}.arDot{width:14px;height:14px}.arAside{padding:6px}.arOilList{width:100%;font-size:10px}.arDevice .arSpace{height:55cqw}.arTour .arVisit{height:60vw}.arSpace{height:63vw}.arpage .arBtn{font-size:1.48cqw}.arExDots .arDot{height:2.05cqw}}
+.arIntro span{ text-indent:0 }
+.arIntro{font-size:1.26cqw;line-height:1.87}
+.arBase{background:linear-gradient(#e8f4fc,#eaf7fc 57%,#def1fa);mask-image:linear-gradient(to right,transparent,#000 5% 95%,transparent)}
+.arBottle{filter:drop-shadow(1cqw .1cqw .24cqw #45434c28)}
+.arBottle .arImage{border-radius:13% 13% 3% 3% / 7% 7% 3% 3%}
+.arSpace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.arShowcase>.mistField,.arVisit>.mistField{opacity:.22}
+.arpage>.mistField{opacity:.36}
+.arSceneButton .mistField,.arStill .mistField{opacity:.32}
+.arDevice .mistField{opacity:.54}
+.arSceneButton{background:white}
+.arEssay{font-size:1.17cqw}
+.arEssay .arLeaves{opacity:.14}
+.arPart:hover{z-index:10}
+.arBreath:hover{animation-play-state:paused}
+.arWhole{position:absolute;left:0;top:0;height:100%;pointer-events:none;opacity:0;transition:opacity .24s;clip-path:inset(0 round 10% 10% 7% 7%);mask-image:linear-gradient(black 0 5%,#0009 8% 28%,black 32%)}
+.arMountainPot:hover .arWhole{opacity:1}.arMountainPot:has(.arWhole):hover .arImage{opacity:0}
+.arGuide:not(:empty):not([hidden]){width:max-content!important;height:auto!important;background:#334d4c;color:white;padding:.65em 1.35em;border-radius:3em;z-index:6;pointer-events:none}
+.arpage .arBtn.arEnd{font-size:1cqw;padding:.4em 1.1em}
+.arIntro span:is(:hover){color:#48716a}
+.arEssay .arFlow .arNode:after{left:92%}
+.arBloom{animation-delay:.32s;box-shadow:0 0 0 .12cqw #fff9,0 0 0 .28cqw #fac88966}
+.arPack:hover{transform-origin:50% 90%}
+.arpage .arSilk{transform-origin:center bottom}
+.arpage .arPatch{touch-action:none}
+.arGrip[data-step="2"],.arGrip[data-step="4"]{inset:46% 30% 42% 30%}
+.arGrip[data-step="2"]{inset-inline:41% 19%}
+.arGrip[data-step="2"]:after,.arGrip[data-step="4"]:hover:after{content:'‹　　　›';font-size:2.5cqw;color:#8e6736;display:grid;place-items:center;background:#fff8;position:absolute;inset:0;border-radius:2em}
+.arPipette{width:5.5%;top:11%;left:72%;height:22%;box-shadow:inset 1px 0 3px #6c5843aa}
+.arOilDrop{left:65%;top:30%}.wet:after{inset:37% 25% 59% 55%}
+.arDevice[data-step="1"] .arPipette:after{content:'';position:absolute;inset:97% 27% -13%;background:#dbad5b;box-shadow:inset 1px 0 2px white;border-radius:50%;animation:orb .85s alternate infinite}
+.arOilList{max-width:100%;font:inherit;font-size:12px;display:block;background:#ffffff88;color:#426258;border:1px solid #57777744;border-radius:2em;padding:.45em;margin-top:.7em}
+.arDial{cursor:ew-resize}
+.arReadout{font:12px Georgia;color:#776b55;text-align:center;margin:0 auto .8em;letter-spacing:.07em}
+.arClock{display:block;width:100%;height:6px;background:repeating-linear-gradient(to right,#7f765d88 0 1px,transparent 1px 5%);mask-image:linear-gradient(90deg,transparent,#000 15% 85%,transparent)}
+.arClock:before{content:'';display:block;height:100%;width:var(--fill);background:#c799594d;border-right:2px solid #916a31}
+.arVisit .arPlace{color:#364a45}
+.arVisit.night,.arShowcase.night{background:linear-gradient(#403932,#937965 60%,#554839)}
+.arVisit.dusk{background:linear-gradient(#eec59c,#fbdfbf 55%,#d0ac8a)}
+.arVisit:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 10cqw #40230319}
+.arDisplay .arPhoto{mix-blend-mode:multiply}
+.arVial{transition-delay:calc(var(--order)*.065s)}
+.arDisplay .arBook{width:58%;height:79%;background:linear-gradient(to right,#d4c4a7,#fffcf0 9%,#f8f1e0 48%,#beac8c 50%,#fffcef 53%,#f7f0df 93%,#efe1c7);box-shadow:0 .9cqw #dbccaf,0 1.1cqw #ba9d71,0 2cqw 4cqw #462a1433;transform:rotate(-8deg);border-radius:5%}
+.arBook .arPhoto{display:none}
+.arBook .arMetal,.arBook .arStar{width:11cqw;height:31cqw;left:58%;top:15%;background:linear-gradient(120deg,#93683c,#ffeba4 28%,#b07f34 45%,#ffeca9 64%,#8f622d);background-size:180%;color:#724821;opacity:1;font:2.3cqw/1.2 serif;border-radius:1cqw;box-shadow:inset 0 0 0 .23cqw #cda655,0 .5cqw 1cqw #44220037;display:grid;place-items:center}
+.arBook .arStar{opacity:.08;filter:brightness(.38) blur(1px)}
+.arBook .arMetal:before{content:'';position:absolute;background:var(--ink);width:.46cqw;height:8cqw;top:94%;box-shadow:.4cqw .8cqw var(--ink),-.43cqw 1cqw var(--ink)}
+.arBook .arMetal:after{content:'瑶 香 寻 时';display:block;writing-mode:vertical-rl;text-align:center;letter-spacing:.08em}
+.arBook .arMetal svg,.arBook .arStar svg{width:8cqw;height:8cqw;fill:#f8f1e0;stroke:#8c653f;stroke-width:.7}
+.arBook:hover .arMetal,.arBook.cast .arMetal{translate:0 -8cqw;box-shadow:2cqw 2cqw 2cqw #44220022}
+.arBook:before{content:'瑶山之间，\A 一缕香生。';white-space:pre;writing-mode:vertical-rl;position:absolute;left:16%;top:15%;color:#705739;font:3cqw/1.6 serif;letter-spacing:.2em}
+.arSwing .arPhoto{mask-image:radial-gradient(ellipse,#000 56%,transparent 71%)}
+.arSwing .arSwatch{width:63%;height:65%;left:18%;top:16%;box-shadow:inset 1cqw 0 5cqw #55332655}
+.arFold .arLeaf{cursor:pointer}
+.arExRail .arTile:first-child:hover .arPhoto{rotate:-5deg}
+.arStage,.arVisit{transition:background .7s}
+@media(max-width:650px){.arPanel .arFlex .arMini{padding:.38em .72em}.arPanel .arDevice .arSpace{height:64cqw}.arPanel .arAside{min-width:0}.arPanel .arTime{font-size:6cqw}.arPanel .arOilList{font-size:10px}.arPanel .arDial{margin:6px 0}.arPanel .arReadout{font-size:10px}.arPanel .arColors{padding:0;gap:6px}}
+@media(prefers-reduced-motion:reduce){.arpage *,.arPanel *{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}.arpage .mistField,.arPanel .mistField{display:none}}
+/* Chapter IV – shared board typography */
+.yaHeading,.yaCopy,.yaHelp,.arLab .arRatio{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-weight:400;color:#838383;background:#fff;text-align:left}
+.yaHeading{font-size:1.21cqw;line-height:1.33;color:#939393}
+.yaHeading small{display:block;font:400 1.02cqw/1.32 Arial,sans-serif;color:#b4b4b4}
+.yaCopy{font-size:.94cqw;line-height:1.69;white-space:pre-line;letter-spacing:0;text-align:justify;transition:filter .3s}
+.arLab{padding:0 1cqw 0 1.6cqw}
+.arLab .yaHeading:before{content:"";position:absolute;width:.72cqw;height:.72cqw;left:.38cqw;top:.42cqw;background:#999;border-radius:100%}
+.yaHelp{font-size:.88cqw;margin-top:.22cqw}
+.arLab .arRatio{height:15.35%;font-size:.98cqw}
+.yaOriginal{background-repeat:no-repeat;z-index:3;transition:scale .3s,filter .32s,opacity .3s;animation:none;padding:0;border:none}
+.yaOriginal.arNode:after{display:none;content:none}
+.yaOriginal.arNode.dim{opacity:1;filter:brightness(1.035)}
+.yaOriginal.arPlant:hover,.yaOriginal.arNode:hover,.yaOriginal.arScent:hover{z-index:5;filter:contrast(1.52) sepia(.15);box-shadow:0 .25cqw 1cqw #54391413;scale:1.07;translate:none}
+.yaSheet{pointer-events:none;z-index:6}
+.yaInstructions{font-size:.96cqw;line-height:1.95;color:#929292}
+.arScene{background-image:url('./atelier/yao-scenes.png');background-size:200.5% 200.5%;background-repeat:no-repeat}
+.arStill{width:min(100%,54vh)}
+.arSceneButton .mistField,.arStill .mistField{opacity:.16}
+.arScene .arSun{opacity:.44}

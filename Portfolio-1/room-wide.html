@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>嘉 House · 休息区</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#191412;font:15px system-ui,sans-serif}body:has(dialog[open]){overflow:hidden}#room{display:block;width:100%;height:100dvh;object-fit:contain;cursor:zoom-in}.zoom #room{width:max(100vw,182.7dvh);height:auto;cursor:zoom-out}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none;padding:0}#show{position:fixed;right:clamp(18px,3vw,46px);bottom:max(24px,5dvh);display:flex;align-items:center;gap:11px;letter-spacing:2px;padding:13px 21px;background:#fffcf1ef;color:#382812;border-radius:40px;box-shadow:0 4px 24px #25160533;transition:.25s}#show:hover{background:#ffcf52;transform:translateY(-3px)}
+dialog{border:none;border-radius:16px;padding:0;width:min(1080px,93vw);max-height:91dvh;background:#fffcf6;color:#392c22;overscroll-behavior:contain}dialog[open]{animation:rise .36s ease-out}dialog::backdrop{background:#21140988;backdrop-filter:blur(8px)}@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+header,footer{display:flex;align-items:center;justify-content:space-between}header{position:sticky;top:0;background:#fffcf6;padding:15px 3%;z-index:1}strong{letter-spacing:2px;border-left:4px solid #ffc639;padding-left:11px}#close{border-radius:50%;background:#f1eae0;width:38px;height:38px;font-size:24px}main{display:grid;grid-template-columns:1.85fr 1fr;gap:4%;padding:0 3% 3%}#hero{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:6px}footer{padding:15px 0}small{font:13px monospace;color:#866840}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}nav img{width:100%;display:block;border-radius:4px}nav button{opacity:.63;transition:.2s}nav button:hover,nav [aria-pressed=true]{opacity:1}nav [aria-pressed=true]{outline:3px solid #ffc635;outline-offset:2px}article{border-top:1px solid #dccfb9;padding-top:20px}h2{margin:0;font-size:20px;font-weight:500}article button{font:14px system-ui;background:#f3ecdf;border-radius:20px;padding:7px 14px}p{line-height:2;color:#655342}p[lang=en]{line-height:1.7}
+@media(max-width:800px){main{display:block;padding:0 5% 3%}header{padding:10px 5%}article{margin-top:24px;padding-top:13px}p{font-size:14px;line-height:1.8}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+#show{font-size:12px;letter-spacing:1px;padding:10px 16px}body:not(.zoom){overflow:hidden}#room{transition:transform 1.15s cubic-bezier(.2,.6,.3,1)}body.near:not(.zoom) #room{transform:scale(1.14)}#show{left:3%;right:auto;translate:var(--mx,0) var(--my,0)}
+#hero,nav img{transition:transform .24s;cursor:zoom-in;position:relative}
+#hero:hover,nav button:hover{z-index:3}
+nav button{position:relative}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.zoom) #room{animation:dolly 13s cubic-bezier(.2,.6,.3,1) both}
+ @keyframes dolly{from{scale:1}to{scale:1.075}}
+ #show.bounceIn{animation:pop .5s ease}
+ @keyframes pop{25%{translate:0 -9px;rotate:-4deg}54%{translate:0 1px;rotate:4deg}73%{translate:0 -3px;rotate:-2deg}}
+}
+</style>
+<img id=room src="room-wide.jpg" alt="一层休息区宽幅全景" tabindex=0>
+<button id=show aria-haspopup=dialog><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M1 1h7v7H1zM12 1h7v7h-7zM1 12h7v7H1zM12 12h7v7h-7z"/></svg>空间图集</button>
+<dialog aria-labelledby=title><header><strong id=title>空间图集</strong><button id=close aria-label="关闭图集">×</button></header>
+<main><section><img id=hero alt=""><footer aria-live=polite><span id=label></span><small></small></footer><nav aria-label="选择空间"></nav></section>
+<article><h2>设计说明 <button style="float:right" id=lang>English</button></h2>
+<div id=cn><p>多个角度开窗设置露台，可看到不同角度的日出日落，捕捉每一份美好瞬间，与毛孩子一同面朝大海享春暖花开，在窗边记录下叙写出在海边的春夏秋冬，用双眼“速写”出海的长卷。</p>
+<p>建筑立面的巨大落地窗还能够将自然光照引入到室内，满足室内日常光照时间，利于通风，营造出自然光线，尽量减少人造光对宠物造成的影响，避免主人与宠物狗造成视觉上的不适，同时一定时间的日照可保证室内的温暖舒适干燥。</p></div>
+<p lang=en hidden>Open windows at multiple angles to set up a terrace, which can see the sunrise and sunset from different angles, capture every beautiful moment, enjoy the spring and flower with the baby, record a picture by the window of the summer and winter at the beach, and "sketch" a long sheet of going out to sea with your eyes. The huge floor-to-ceiling windows on the building's facade also enable natural light to be introduced into the interior, Meet the indoor daily lighting time, conducive to ventilation, to create a natural light, minimize the impact of artificial light on the pet, to avoid the owner and pet dog caused by visual discomfort, while a certain time of Rizhao can ensure that the indoor warm comfortable dry.</p></article></main></dialog>
+<script>
+const q=s=>document.querySelector(s),room=q('#room'),d=q('dialog'),names=['二层室外观景台','一层半开放休息空间','二层创意休息区','一层开放社交区']
+let current=0
+function select(i){current=(i+4)%4;const hero=q('#hero');hero.src='space-'+(current+1)+'.jpg';hero.alt=q('#label').textContent=names[current];q('small').textContent='0'+(current+1)+' / 04';document.querySelectorAll('nav button').forEach((b,k)=>b.setAttribute('aria-pressed',k===current))}
+names.forEach((n,i)=>{let b=document.createElement('button');b.innerHTML='<img src="space-'+(i+1)+'.jpg" alt="'+n+'">';b.onclick=()=>select(i);q('nav').append(b)})
+select(0)
+room.onclick=()=>{if(document.body.classList.toggle('zoom'))scrollTo((room.width-innerWidth)/2,(room.height-innerHeight)/2)}
+q('#show').onclick=()=>{d.showModal();d.scrollTop=0}
+q('#close').onclick=()=>d.close()
+d.onclick=e=>{if(e.target===d)d.close()}
+q('#lang').onclick=()=>{const cn=q('#cn');cn.hidden=!cn.hidden;q('p[lang]').hidden=!cn.hidden;q('#lang').textContent=cn.hidden?'中文':'English'}
+onkeydown=e=>{if(d.open){if(e.key==='ArrowRight')select(current+1);if(e.key==='ArrowLeft')select(current-1);return}if(e.key==='Escape')document.body.classList.remove('zoom');if(e.key==='Enter'&&e.target===room)room.click()}
+let scrollAt=0,viewed=false
+d.addEventListener('close',()=>{viewed=true;scrollAt=0})
+function shift(i){if(!d.open&&!document.body.classList.contains('zoom'))parent.postMessage(i,location.origin)}
+onwheel=e=>{
+ if(d.open||e.ctrlKey||Math.abs(e.deltaY)<8)return
+ if(viewed&&e.deltaY>0){
+  viewed=false;document.body.classList.remove('zoom');shift(1);return
+ }
+ if(document.body.classList.contains('zoom'))return
+ const now=Date.now(),step=now-scrollAt>740;scrollAt=now
+ if(!step)return
+ const near=document.body.classList.contains('near')
+ if(near===(e.deltaY>0))shift(Math.sign(e.deltaY))
+ else document.body.classList.toggle('near')
+}
+onpointermove=e=>{if(e.pointerType==='mouse')parent.postMessage({glow:true,x:e.clientX,y:e.clientY},location.origin)}
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')shift(1);if(e.key==='ArrowLeft')shift(-1)})
+</script>
+<script type=module>
+import {tilt} from './motion.js'
+const trigger=document.querySelector('#show'),modal=document.querySelector('dialog')
+let blocked=false
+let pending
+function cancel(){clearTimeout(pending);trigger.classList.remove('bounceIn')}
+trigger.onpointerenter=e=>{
+ if(e.pointerType!=='mouse'||modal.open||blocked)return
+ trigger.classList.add('bounceIn')
+ pending=setTimeout(()=>{if(trigger.matches(':hover')&&!modal.open)trigger.click()},1450)
+}
+trigger.onpointerleave=cancel
+trigger.addEventListener('click',cancel)
+modal.addEventListener('close',()=>{blocked=true;setTimeout(()=>blocked=false,500)})
+tilt(document.querySelector('#hero'))
+document.querySelectorAll('nav button').forEach(b=>{tilt(b,b.firstChild,1.28);b.onpointerenter=e=>{if(e.pointerType==='mouse')b.click()}})
+</script></html>

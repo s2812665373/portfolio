@@ -1,0 +1,468 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><meta name="description" content="孙昊嘉的环境设计作品集，从空间、产品到插画与三维角色。"><title>「嘉」House · Portfolio</title>
+<style>
+*{box-sizing:border-box}body{height:100dvh;margin:0;background-image:radial-gradient(ellipse at 45% 40%,#fffcf3,#eee7d8);color:#393a2b;font-family:"PingFang SC","Microsoft Yahei",sans-serif;user-select:none;overflow:hidden}
+canvas{display:block;position:fixed;inset:0;touch-action:none;cursor:default}canvas:active{cursor:default}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+header,footer{position:fixed;left:4%;right:4%;display:flex;justify-content:space-between;align-items:center;pointer-events:none;transition:opacity .22s}header{top:5%}footer{bottom:5.5%}
+button{background:none;border:0;color:inherit;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;padding:0;transition:.25s}button:hover{transform:translateY(-2px)}
+#brand{text-align:left;font-size:20px;font-weight:600;letter-spacing:3px;gap:12px}#brand svg{width:52px;height:47px}small{display:block;font:500 9px Arial;letter-spacing:3px;margin-top:5px}
+nav{display:flex;gap:12px}nav button,#back{border-radius:28px;width:46px;height:46px;background:#fffdf5ac;border:1px solid #40362133}nav button:hover,#back:hover{background:#fffdf5}
+#sound[aria-pressed=true]{background:#41452e;color:white}
+#enter{position:absolute;left:50%;translate:-50% 0;background:#383d2b;color:#fffdf6;height:56px;padding:0 28px 0 32px;font-size:16px;letter-spacing:3px;border-radius:40px;gap:22px;box-shadow:0 6px 16px #352d181e;white-space:nowrap}
+#enter:hover{background:#515836}#enter svg{width:24px;height:24px}
+#steps{display:flex;align-items:center;gap:14px;font:15px Georgia;letter-spacing:1px;pointer-events:auto}#steps button{width:36px;height:36px}#steps div{display:flex;gap:4px}#steps button:after{content:"";background:#393a2b38;height:2px;width:100%}#steps button.on:after,#steps button:hover:after{background:#393a2b}#hint{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:2px}
+#hint svg{width:27px;height:27px}#back{width:auto;gap:8px;padding:0 18px;display:none;background:#fffdf5ea;font-size:14px}
+.inside footer,.inside #brand,.moving footer,.moving header{opacity:0;visibility:hidden}.inside #brand{display:none}.inside #back{display:flex}.inside nav button{background:#fffdf5ea}.inside canvas{cursor:default}.inside,body[style*="background-color"]{background-image:none}
+@media(max-width:650px){header{top:4%}#brand{font-size:16px;gap:6px}#brand svg{width:40px}small{font-size:7px}nav button{width:40px;height:40px}footer{bottom:5%}#enter{bottom:58px;height:50px;font-size:14px}#steps{gap:8px}#steps button{width:22px}#hint{font-size:12px}}
+@media(max-height:520px){header{top:3%}footer{bottom:3%}#enter{bottom:0;height:40px}#steps,#hint{visibility:hidden}}
+</style><style>
+body{--ink:#474938;--green:#657c51;--rust:#b25a33;--panel:#fffdf5b5;--line:#5e4b2929;--selected:#ffffff;--fg:#393a2b}
+#brand svg{width:clamp(150px,15vw,230px);height:auto}
+header{top:3.7%}
+.inside #weather,.moving #weather{display:none}
+#sky,#sky>*{position:fixed;pointer-events:none}
+#sky{inset:0;overflow:hidden;transition:opacity .4s}
+#sky>*{transition:opacity .75s;opacity:0}
+#sky .sunset{inset:0;background:radial-gradient(ellipse at 30% 62%,#fff2b1 0%,transparent 50%),linear-gradient(#e5a59d,#ffc594 65%,#f1b578)}
+#sky .night{inset:0;background:radial-gradient(ellipse at 50% 58%,#515b83,#263456 56%,#131e38)}
+#sky .winter{inset:0;background:radial-gradient(ellipse at 50% 45%,#f6faff,#c8deed)}
+[data-season="3"][data-time="0"] #sky .winter,[data-time="1"] #sky .sunset,[data-time="2"] #sky .night,[data-time="2"] #moon{opacity:1}
+#moon{border-radius:100%;width:min(24vh,27vw);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle at 39% 30%,#fffde0,#ffe9b3 80%);box-shadow:0 0 25px #ffe2a68c,0 0 95px #ffdc8b57}
+#moon:before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 64% 28%,#e4c48242 6%,transparent 6.5%),radial-gradient(circle at 77% 35%,#e4c4824a 3%,transparent 3.5%),radial-gradient(circle at 28% 52%,#e4c48255 10%,transparent 11%)}
+.night i{position:absolute;background:#fffbe3;border-radius:50%;box-shadow:0 0 6px #fff5bba1;animation:stars 3s ease infinite alternate}
+@keyframes stars{to{opacity:.26}}
+body[data-time="2"]{--ink:#ffefc4;--green:#bfd796;--rust:#f0a675;--fg:#fff5dd;--panel:#14203d94;--line:#fff4;--selected:#ffffff2b}
+body:not(.inside) nav #sound[aria-pressed=true]{background:#444932;color:white}
+body:not(.inside) nav button{background:var(--panel);border-color:var(--line);color:var(--fg)}
+body[data-time="2"] #sound[aria-pressed=true],body[data-time="2"] #enter{background:#ffdf9e;color:#342917}
+body[data-time="2"] footer{color:#fff5dd}
+body[data-time="2"] #steps button:after{background:#ffffff50}
+body[data-time="2"] #steps .on:after{background:#fff5dd}
+#hint{pointer-events:auto;touch-action:none;cursor:default}
+@media(prefers-reduced-motion:reduce){.night i{animation:none}}
+</style>
+<style>
+#brand{color:#284532;gap:9px}
+[data-time="2"] #brand{color:#ffedb2}
+#brand .cabinIcon{width:clamp(34px,3.4vw,52px);height:auto}
+#weather,#weather div{display:flex;align-items:center;gap:10px}
+#weather{position:absolute;left:50%;transform:translateX(-50%)}
+#weather div{gap:2px;padding:4px;border-radius:30px;background:var(--panel);border:1px solid var(--line);box-shadow:0 3px 14px #593b1205;backdrop-filter:blur(12px)}
+#weather button{padding:0 11px;height:36px;gap:6px;font:14px 'PingFang SC',sans-serif;color:var(--fg);border-radius:21px;white-space:nowrap}
+#weather svg{width:19px;height:19px}
+#weather button:hover{background:#ffffff43;transform:none}
+#weather button[aria-pressed=true]{background:var(--selected);box-shadow:0 2px 7px #34251722;font-weight:600}
+#brand{font-family:"PingFang SC","Microsoft Yahei",sans-serif;letter-spacing:2px}
+#weather{position:fixed;top:50%;right:3%;left:auto;transform:translateY(-50%);flex-direction:column;align-items:end;gap:14px}
+#weather div{pointer-events:auto;justify-content:space-between}
+#weather button{padding:0 9px;gap:5px}
+#weather div:last-child button{padding:0 7px}
+#glow{position:fixed;pointer-events:none;z-index:8;top:-52px;left:-52px;width:104px;height:104px;border-radius:50%;opacity:0;transition:opacity .26s;background:radial-gradient(circle,#fffbd0cc,rgba(252,198,95,.29) 18%,transparent 68%)}
+[data-time="2"] #glow{background:radial-gradient(circle,#fffef3dd,#ffdd8754 14%,transparent 68%)}
+body>canvas,body>canvas:active,#hint{cursor:default}
+.inside #glow,.moving #glow{display:none}
+#help{position:fixed;pointer-events:none;z-index:10;top:0;left:0;background:#28291feb;color:#fff8e6;border:1px solid #fff3;box-shadow:0 2px 9px #27180419;padding:7px 12px;border-radius:7px;font-size:12px;letter-spacing:.05em;opacity:0;transition:opacity .14s;white-space:nowrap}
+#help.show{opacity:1}
+#pets{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#floor{inset:0;clip-path:polygon(18% 95%,27% 76%,34% 76%,33% 82%,38% 84%,43% 82%,44% 76%,57% 76%,57% 70%,76% 70%,79% 78%,91% 89%,95% 100%,17% 100%)}
+#marker{pointer-events:none;position:absolute;translate:-50% -50%;border:2px solid #fff7dd;border-radius:50%;width:4%;height:3%;opacity:0;box-shadow:0 0 9px #ffca60}
+#dog{width:9%;height:14%;translate:-50% -90%}
+#desk{top:60.4%}
+#desk span{font-size:clamp(9px,.78vw,12px);padding:5px 11px;letter-spacing:1px}
+#desk svg{width:clamp(15px,1.6vw,25px)}
+@media(max-width:1100px){
+ #weather button,#weather div:last-child button{padding:0 6px;gap:3px;font-size:13px;height:31px}
+ #weather svg{width:16px;height:16px}
+}
+@media(orientation:portrait){
+ #weather{top:calc(3.8vh + 59px);right:4%;transform:none;gap:6px}
+ #weather button,#weather div:last-child button{font-size:12px;gap:3px;padding:0 7px;height:28px}
+ #brand{gap:5px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #weather{gap:8px;right:1.7%}
+ #weather div,#weather div:last-child{flex-direction:column;padding:3px}
+ #weather button,#weather div:last-child button{height:26px;justify-content:start;padding:0 6px;width:60px;font-size:12px}
+ #weather svg{width:14px;height:14px}
+}
+</style>
+<style>
+#weather button.magnetic,#enter.magnetic{transform:translate(var(--mx,0),var(--my,0));transition:transform .42s cubic-bezier(.18,1.6,.3,1),background .3s,opacity .3s,scale .35s}
+#enter:hover{scale:1.07}
+#portfolio[open]{animation:unfold 1.1s both cubic-bezier(.19,.8,.22,1)}
+#portfolio[open] #coverNav{animation:riseNav .8s .72s both}
+@keyframes unfold{from{opacity:0;clip-path:inset(25% 40% 29% 29% round 25px)}to{opacity:1;clip-path:inset(0 round 0)}}
+@keyframes riseNav{from{opacity:0;translate:0 15px}}
+@media(prefers-reduced-motion:reduce){#portfolio[open],#portfolio[open] #coverNav{animation:none}}
+#entryActions{display:flex;align-items:center;gap:12px;position:absolute;left:50%;translate:-50% 0}
+#entryActions #enter{position:static;translate:none}
+#replayHi{white-space:nowrap;background:#fffcf2ed;color:#383d2b;height:48px;padding:0 20px;gap:10px;border:1px solid #383d2b36;border-radius:32px;font-size:15px;letter-spacing:2px;box-shadow:0 5px 16px #352d1817}
+#replayHi:hover{background:#fffdf6;scale:1.05}
+@media(max-width:820px) and (min-height:521px){#entryActions{bottom:58px}}
+@media(max-width:650px){#entryActions{gap:8px}#entryActions #enter{padding:0 17px;gap:11px}#replayHi{height:43px;padding:0 13px;font-size:14px;gap:6px}}
+@media(max-height:520px){#entryActions{bottom:0}#replayHi{height:40px}}
+</style><style>#hello{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#f8f2e7aa;-webkit-backdrop-filter:blur(clamp(10px,2vw,24px));backdrop-filter:blur(clamp(10px,2vw,24px));cursor:default}
+#helloStill{position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:#f8f2e7 url(./hello-house.jpg) center/cover no-repeat;transition:opacity .45s}
+@media(max-aspect-ratio:1/1){#helloStill{background-image:url(./hello-mobile.jpg);background-size:100% auto}}
+#helloStill.ready{opacity:0}
+#hello svg{width:min(290px,56vw);height:auto;stroke:#244531;stroke-width:7}
+#hello path{stroke-dasharray:1;stroke-dashoffset:1}
+#hello.write path{animation:pen .38s ease-in-out forwards}
+#hello.write path:nth-child(2){animation-delay:.36s}
+#hello.write path:nth-child(3){animation:.3s pen .72s forwards}
+#hello.write path:nth-child(4){animation:.28s pen 1s forwards}
+#hello.write path:nth-child(5){animation:.1s pen 1.28s forwards;stroke-width:9}
+#hello.write path:nth-child(6){animation-delay:1.4s}
+#hello.reveal{animation:reveal .7s both}
+body:has(#hello) > :is(header,footer){visibility:hidden}
+@media(prefers-reduced-motion:reduce){
+ #hello.write path:nth-child(n){animation:none;stroke-dashoffset:0}
+ #hello.write svg{animation:helloFade .45s both}
+ #hello.reveal{animation-duration:.25s}
+}
+@keyframes helloFade{from{opacity:.08}to{opacity:1}}
+</style><link rel="stylesheet" href="./about.css?v=53"><noscript><meta http-equiv="refresh" content="0;url=./mobile.html"></noscript></head><body>
+<div id="helloStill" aria-hidden="true"></div><div id="hello" aria-hidden="true"><svg viewBox="0 0 300 156">
+ <g transform="rotate(-7 150 78)">
+ <path pathLength="1" d="M19 79C37 68 78 21 65 18S41 104 25 124"/>
+ <path pathLength="1" d="M117 18C105 29 70 137 97 129Q111 125 125 108"/>
+ <path pathLength="1" d="M15 103C22 86 91 66 132 62"/>
+ <path pathLength="1" d="M154 74C145 87 120 143 173 99"/>
+ <path pathLength="1" d="M165 49l-3 5"/>
+ <path pathLength="1" d="M189 95C226 46 231 134 281 83"/>
+ </g></svg></div>
+<div id="sky"><div class="winter"></div><div class="sunset"></div><div class="night"></div><div id="moon"></div></div>
+<canvas></canvas>
+<style>
+[hidden]{display:none!important}
+#interior{position:fixed;inset:0;background:#21190f;overflow:hidden;overflow:clip}
+#interior>img{display:none}@media(max-aspect-ratio:4/3){#interior>img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(21px) brightness(.36);scale:1.15}}
+#frame{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(100vw,177.47dvh);aspect-ratio:1670/941;overflow:hidden}
+#photo,#photo>img{position:absolute;inset:0;width:100%;height:100%}
+#photo{transform-origin:14% 57%;transition:transform 5.8s cubic-bezier(.32,0,.17,1);will-change:transform}
+#photo.closer{transform:scale(1.31)}
+#photo button{position:absolute;transform:none}
+#water{left:48.3832%;top:33.05%;width:29.3413%;height:5.3135%}
+#water canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:auto}
+#bird{left:6.75%;top:47%;width:4.5%;height:9.4%}
+#clock{left:33.4%;top:31.4%;width:3.8%;height:6.5%}
+#lamp{left:23.8%;top:47.5%;width:3.6%;height:5%;border-radius:50%}
+#interior #allLights{right:auto;left:4%;gap:6px}
+#allLights svg{height:16px;width:16px}
+#allLights[aria-pressed="false"]{background:#fff3d2e3;color:#47371d}
+#pendant{left:49.85%;top:2.1%;width:4.5%;height:7.9%}
+#globe{left:49.75%;top:15.2%;width:2.8%;height:4.1%}
+#reading{left:68.98%;top:47.6%;width:3.8%;height:5.55%}
+#photo .fixture{border-radius:50%;z-index:2}
+#photo .fixture:hover{box-shadow:0 0 14px #ffdf89a8;outline:1px solid #fff3cbb5}
+#photo .fixture:before{content:'';position:absolute;inset:-8px;border-radius:50%}
+#relight{stroke:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#relight g{transition:opacity .52s;opacity:0}
+#relight .off{opacity:1}
+#bird i{position:absolute;left:87%;top:18%;font:bold clamp(12px,1.45vw,24px) Georgia;color:#58301e;text-shadow:0 0 4px #fff9d9,0 0 2px #fff8e1;pointer-events:none;animation:notes 5.1s ease-out infinite;opacity:0}
+#bird i:nth-child(2){animation-delay:.52s;left:110%}#bird i:nth-child(3){animation-delay:1.04s;left:96%}
+#bird:is(:hover,.talk) i{animation-name:sing;animation-duration:1.9s}
+@keyframes notes{0%,32%,100%{opacity:0}6%,22%{opacity:1}0%{transform:translate(0,0) rotate(-15deg) scale(.6)}32%{transform:translate(135%,-165%) rotate(16deg)}}
+@keyframes sing{0%,92%,100%{opacity:0}16%,55%{opacity:1}0%{transform:translate(0,0) rotate(-15deg) scale(.6)}92%{transform:translate(174%,-109%) rotate(16deg)}}
+#bird span{bottom:119%}
+@media(max-width:600px){#photo .fixture:before{inset:-6px}#bird span{bottom:125%}}
+.tip{z-index:3}
+.tip span{position:absolute;bottom:110%;left:24%;background:#fff8e7;color:#48341c;font-size:clamp(11px,1vw,15px);padding:10px 14px;line-height:1.55;box-shadow:0 4px 18px #32150244;border-radius:15px 15px 15px 4px;white-space:nowrap;opacity:0;translate:0 5px;pointer-events:none;transition:.22s}
+.tip span:before{content:"";position:absolute;bottom:-6px;left:9px;border-top:7px solid #fff8e7;border-right:8px solid transparent}
+.tip.talk span,#bird:hover span,#bird:focus-visible span{opacity:1;translate:0 0}
+#desk{left:27%;top:60.6%;translate:-50% -100%;z-index:2;flex-direction:column;color:#fff9e6;filter:drop-shadow(0 2px 6px #40200090)}
+#desk span{background:#342c1de0;border:1px solid #fff7d47a;padding:5px 10px;border-radius:20px;letter-spacing:1px;font-size:clamp(9px,.78vw,12px);white-space:nowrap}
+#desk svg{animation:bob 2.3s ease-in-out infinite;width:clamp(14px,1.55vw,25px);height:auto;stroke-width:2.25}
+#desk:hover span,#desk:focus-visible span{color:#3d3222;background:#fff6db}
+@keyframes bob{50%{transform:translateY(-5px)}}
+#allLights,#overview{position:absolute;bottom:4%;right:4%;border-radius:28px;color:#fff9e9;background:#281b10ab;border:1px solid #fff6;padding:10px 18px;font-size:13px;backdrop-filter:blur(6px)}
+#portfolio{margin:0;padding:0;border:0;max-width:none;max-height:none;width:100%;height:100dvh;background:#f4efe3;color:#383e2c}
+#portfolio[open]{display:flex;flex-direction:column;padding:5vh 6vw;animation:openBook .62s ease-out}
+@keyframes openBook{from{opacity:0;transform:translateY(3%) scale(.98)}}
+#portfolio article{display:flex;align-items:center;justify-content:space-between;gap:3vw;flex:1;border-block:1px solid #424a3436;padding:5vh 0;margin:4vh 0}
+#portfolio h1{font:500 clamp(38px,5.9vw,106px)/1.4 'Songti SC','Noto Serif CJK SC',serif;letter-spacing:.08em;margin:.35em 0}
+#portfolio figure{margin:0;width:49%;position:relative}
+#portfolio figure img{display:block;width:100%;aspect-ratio:1.3;object-fit:cover;object-position:left;filter:saturate(.84);border-radius:46% 46% 2px 2px}
+#portfolio p{font-size:14px;letter-spacing:.12em;line-height:2}
+#portfolio small{font:12px Georgia;letter-spacing:.26em}
+.bookbar{display:flex;justify-content:space-between;align-items:center;font-size:15px;letter-spacing:3px}
+#closeBook{gap:10px;color:inherit;font-size:14px;border:1px solid #41463255;padding:10px 18px;border-radius:30px}
+@media(max-width:700px){
+ #portfolio article{flex-direction:column-reverse;justify-content:center;align-items:flex-start;gap:4vh}
+ #portfolio figure{width:100%}#portfolio figure img{max-height:36vh}
+ #photo .tip{min-width:28px;min-height:30px}
+ .tip span{font-size:10px;padding:6px 9px}
+ #desk span{padding:3px 6px;font-size:8px;letter-spacing:0}
+ #desk{left:30%}
+}
+@media(prefers-reduced-motion:reduce){#desk svg,#portfolio[open]{animation:none}}
+</style>
+<style>@keyframes pen{to{stroke-dashoffset:0}}
+@keyframes reveal{to{opacity:0;backdrop-filter:blur(0)}}
+#weather,#daylight{position:absolute;top:50%;left:50%;right:auto;transform:translate(-50%,-50%);flex-direction:row;align-items:center;gap:10px}
+#weather div,#weather div:last-child,#daylight{flex-direction:row;padding:4px;border-radius:25px}
+#weather button,#weather div:last-child button,#daylight button{height:34px;width:auto;font-size:13px;letter-spacing:.06em;gap:6px;padding:0 10px}
+#weather svg,#daylight svg{width:17px;height:17px;stroke-width:1.45}
+#weather button[aria-pressed=true],#daylight button[aria-pressed=true]{background:#354638;color:#fff8e8;font-weight:400}
+body[data-time="2"] #weather button[aria-pressed=true]{background:#fff1cd;color:#253047}
+#daylight{left:147px;transform:translateY(-50%);display:none;background:#fffaf0ed;color:#35382d;gap:0}
+.inside #daylight{display:flex}
+#daylight button{border-radius:20px}
+#daylight button:hover{transform:none}
+#guide{position:absolute;bottom:4%;left:50%;translate:-50% 0;padding:11px 17px;border-radius:23px;background:#241d14ab;color:#fff8ea;font-size:13px;letter-spacing:.1em;white-space:nowrap;pointer-events:none}
+#twilight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:none;opacity:0}
+#twilight,#pets,#twilight ellipse,#photo>img,#interior>img{transition:opacity .7s,filter .7s}
+#interior.night #twilight{opacity:1}
+#interior.night #pets{filter:brightness(.64) saturate(.7)}
+#interior.night #photo>img{filter:contrast(1.12) saturate(.87)}
+#interior.night>img{filter:blur(22px) brightness(.16)}
+#spines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#photo .shelf{touch-action:none;cursor:pointer}
+#loftBooks{left:41%;top:12%;width:20.5%;height:17.5%;clip-path:polygon(0 100%,0 65%,34% 65%,34% 24%,61% 24%,61% 0,100% 0,100% 64%,75% 64%,75% 86%,28% 86%,28% 100%)}
+#deskBooks{left:18.3%;top:68.5%;width:8%;height:24%;clip-path:polygon(0 23%,100% 0,100% 31%,0 100%)}
+@media(max-width:600px){#photo #clock span{bottom:auto;top:100%;left:0;border-radius:4px 12px 12px}#clock span:before{display:none}}
+#photo #desk{left:30.96%;top:61.7%;width:7.55%;filter:none}
+#desk #tablet{width:100%;height:auto;animation:none;stroke:none;overflow:visible}
+#desk:hover #tablet{filter:brightness(1.08)}
+#clock span{white-space:pre-line;text-align:center;min-width:max-content;font-variant-numeric:tabular-nums}
+#portfolio figure svg{display:block;width:100%;height:auto;stroke:none;box-shadow:0 12px 32px #492f0d18}
+#desk svg:first-of-type{filter:drop-shadow(0 1px 2px #251b0c)}
+#desk span{margin-bottom:2px}
+#photo.opening{transform:translate(-55.6%,-15.6%) scale(5.4)}
+.opening #desk span,.opening #desk svg:first-of-type,.opening .tip span{opacity:0}
+#desk span,#desk svg:first-of-type{transition:opacity .3s}
+@media(max-width:980px){
+ #weather button,#weather div:last-child button{padding:0 6px;gap:4px;font-size:12px;height:30px}
+ #weather{gap:5px}
+ #weather svg{width:15px;height:15px}
+}
+@media(max-width:840px){
+ #weather{top:calc(100% + 10px);transform:translateX(-50%)}
+ #weather button,#weather div:last-child button{padding:0 5px;gap:3px}
+}
+@media(max-width:740px){#daylight{left:0;top:calc(100% + 8px);transform:none}#daylight button{height:30px;padding:0 7px;font-size:12px}}
+@media(max-width:530px){
+
+ #guide{bottom:calc(4% + 48px);font-size:12px;padding:8px 12px}
+ #weather button,#weather div:last-child button{padding:0 1.1vw;gap:2px;font-size:11px}
+ #weather div,#weather div:last-child{padding:2px;gap:0}
+ #weather svg{width:3.7vw;height:14px}
+ #desk span{font-size:9px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #weather{top:50%;transform:translate(-50%,-50%)}
+ #brand span{display:none}
+ #weather button,#weather div:last-child button{height:25px;padding:0 4px}
+ #weather svg{width:13px}
+ nav{gap:4px}nav button{width:32px;height:32px}
+ #guide{font-size:11px;padding:7px}
+}
+</style><section id="interior" hidden>
+ <div id="frame"><div id="photo">
+    <canvas id="spines" width="1670" height="942" aria-hidden="true"></canvas><svg id="twilight" viewBox="0 0 1670 941" aria-hidden="true">
+ <defs><radialGradient id="lightFall"><stop offset=".1"/><stop offset="1" stop-opacity="0"/></radialGradient>
+ <mask id="pools"><rect width="1670" height="941" fill="white"/>
+ <g fill="url(#lightFall)">
+ <ellipse data-pool="lamp" cx="435" cy="551" rx="300" ry="240"/>
+ <ellipse data-pool="reading" cx="1184" cy="520" rx="280" ry="260"/>
+ <ellipse data-pool="pendant" cx="870" cy="74" rx="360" ry="350"/>
+ <ellipse data-pool="globe" cx="853" cy="165" rx="165" ry="120"/>
+ <ellipse cx="647" cy="513" rx="155" ry="135"/>
+ <ellipse cx="1080" cy="336" rx="410" ry="76"/>
+ </g></mask></defs>
+ <rect width="1670" height="941" fill="#06102e" opacity=".73" mask="url(#pools)"/>
+ <path fill="#102247" opacity=".73" d="M130 398 396 190 495 277 280 406 224 494 130 504ZM1068 69 1100 0 1114 0 1320 211 1232 220Z"/>
+ </svg>
+ <svg id="relight" viewBox="0 0 1670 941" stroke="none" aria-hidden="true">
+   <defs>
+    <radialGradient id="pool"><stop stop-color="#170f0b" stop-opacity=".54"/><stop offset="1" stop-color="#1a1107" stop-opacity="0"/></radialGradient>
+    <linearGradient id="brass"><stop stop-color="#513423"/><stop offset=".4" stop-color="#af7748"/><stop offset="1" stop-color="#593318"/></linearGradient>
+    <linearGradient id="fabric"><stop stop-color="#795036"/><stop offset=".5" stop-color="#ac8968"/><stop offset="1" stop-color="#54402c"/></linearGradient>
+    <radialGradient id="pearl" cx=".3" cy=".25" r=".8"><stop stop-color="#b59868"/><stop offset="1" stop-color="#5f4425"/></radialGradient>
+   </defs>
+   <g data-source="pendant">
+    <ellipse cx="870" cy="154" rx="495" ry="414" fill="url(#pool)"/>
+    <ellipse cx="870" cy="80" rx="28" ry="8.7" fill="#432717"/>
+    <ellipse cx="870" cy="77" rx="5.5" ry="5" fill="#ac8c69"/>
+   </g>
+   <g data-source="globe">
+    <ellipse cx="853" cy="163" rx="96" ry="72" fill="url(#pool)"/>
+    <circle cx="853.5" cy="163" r="14.6" fill="url(#pearl)"/>
+    <path fill="#433223" d="M842 174h23v4h-23Z"/>
+   </g>
+   <g data-source="reading">
+    <ellipse cx="1184" cy="519" rx="190" ry="175" fill="url(#pool)"/>
+    <path fill="url(#fabric)" d="M1156 495 1167 458Q1182 453 1194 458L1208 495Q1185 499 1156 495Z"/>
+    <ellipse cx="1182" cy="493" rx="25" ry="2" fill="#322119"/>
+   </g>
+   <g data-source="lamp">
+    <ellipse cx="388" cy="583" rx="231" ry="174" fill="url(#pool)"/>
+    <path d="M414 488Q405 463 427 457Q443 452 454 478Z" fill="url(#brass)"/>
+    <ellipse cx="434" cy="481" rx="21" ry="6" fill="#462b1d" transform="rotate(-17 434 481)"/>
+   </g>
+  </svg>
+<button id="floor" aria-label="点击地面，唤斑点狗过来"></button>
+  <i id="marker"></i><canvas id="pets" width="1670" height="941" aria-hidden="true"></canvas>
+  <button id="loftBooks" class="shelf" title="划过二楼书架，轻拨书脊"></button>
+  <button id="deskBooks" class="shelf" title="划过桌下书架，轻拨书脊"></button>
+  <button id="dog" aria-label="摸摸斑点狗"></button>
+  <button id="water" aria-label="逗逗金鱼"><canvas width="980" height="100"></canvas></button>
+  <button id="bird" class="tip" aria-label="和十五打招呼"><i aria-hidden="true">♪</i><i aria-hidden="true">♫</i><i aria-hidden="true">♬</i><span>你好，啾~我叫十五，很高兴认识你！</span></button>
+  <button id="clock" class="tip" aria-label="查看当地日期和时间" aria-expanded="false"><span></span></button>
+  <button id="lamp" class="fixture" aria-label="工作台灯" aria-pressed="true"></button>
+  <button id="pendant" class="fixture" aria-label="吊灯" aria-pressed="true"></button>
+  <button id="reading" class="fixture" aria-label="落地灯" aria-pressed="true"></button>
+  <button id="globe" class="fixture" aria-label="阁楼球灯" aria-pressed="true"></button>
+  <button id="desk" aria-label="点击平板进入作品集"><span>进入作品集</span><svg viewBox="0 0 28 30"><path d="M14 3v22m-8-8 8 8 8-8"/></svg>
+  <svg id="tablet" viewBox="0 0 126 61" aria-hidden="true">
+   <defs>
+    <linearGradient id="paper" x1=".3"><stop stop-color="#fcfcfc"/><stop offset="1" stop-color="#fcda68"/></linearGradient>
+    <linearGradient id="apricot" x2="0" y2="1"><stop stop-color="#ffda5d"/><stop offset="1" stop-color="#ffba97"/></linearGradient>
+    <g id="cover" stroke="none" font-family="Arial, sans-serif" fill="#ffc630">
+     <rect width="695" height="500" fill="url(#paper)"/>
+     <text transform="translate(79 490) rotate(-90)" font-size="98" textLength="476" lengthAdjust="spacingAndGlyphs">PORTFOLIO</text>
+     <path d="M16 170V416M48 272V311" stroke="#ffc630" stroke-width="1.5" stroke-dasharray="6 4"/>
+     <path d="M172 118v292M179 3v289" stroke="#ffc630"/>
+     <text font-size="60" fill="url(#apricot)" font-family="'PingFang SC','Microsoft YaHei',sans-serif"><tspan x="97" y="70">作</tspan><tspan x="97" y="130">品</tspan><tspan x="97" y="190">集</tspan></text>
+     <text transform="translate(135 380) rotate(-90)" font-size="26" textLength="176" lengthAdjust="spacingAndGlyphs">OF SUN HAOJIA</text>
+     <g font-size="23" fill="white" text-anchor="middle">
+      <rect x="15" y="278" width="66" height="26" fill="#ffc32d"/><text x="48" y="299">2026</text>
+      
+     </g>
+    </g>
+   </defs>
+   <use href="#cover" transform="matrix(.128 -.003 .038 .086 8 8)" opacity=".96"/>
+  </svg></button>
+ </div></div>
+ <button id="allLights" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M9 15C1 7 8 3 12 3s11 4 3 12Z"/></svg><span>全部关灯</span></button>
+ <div id="guide">点击室内物品，探索互动</div><button id="overview">查看全景</button>
+</section>
+<style>
+#portfolio[open]{display:block;padding:0;background:linear-gradient(90deg,#fff 32%,#ffda68);color:#443913;overflow:hidden}
+#portfolio canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+@media(prefers-reduced-motion:no-preference){#portfolio[open]{animation:unfold 1.1s both cubic-bezier(.19,.8,.22,1)}#portfolio[open]::before{content:"";position:absolute;inset:0 0 0 32%;pointer-events:none;background:radial-gradient(ellipse at 77% 46%,#fffcdfad,transparent 72%);animation:air 6s ease-in-out infinite alternate}@keyframes air{from{opacity:.06;scale:.9}to{opacity:.84;scale:1.17}}}
+#portfolio #dust{width:100%;height:calc(100% - 48px)}
+#coverNav{position:absolute;bottom:0;left:clamp(12px,2.5vw,42px);height:54px;display:flex;align-items:center;gap:18px}
+#portfolio #coverNav button{font:13px "PingFang SC",sans-serif;letter-spacing:.04em;gap:6px;color:#725621;padding:8px 0;border:0;transform:none}
+#portfolio #coverNav button{transition:scale .3s,color .3s}#portfolio #coverNav button:is(:hover,:focus-visible){color:#ae6800;scale:1.13}
+#coverNav svg{width:16px;height:16px}
+#coverNav #read:before{content:"";height:13px;border-left:1px solid #ad802a66;margin-right:12px}
+#reader:not([hidden]){display:grid;position:absolute;inset:0;background:#f6f5ef;grid-template-rows:auto minmax(0,1fr) auto;color:#40392b}
+#pageTop,#bar{display:flex;align-items:center;padding:0 2.5%;gap:14px;font-size:13px;background:#fcfbf7;min-height:56px}
+#pageTop{justify-content:space-between;border-bottom:1px solid #44392017}
+#pageTop strong{font:14px Georgia;letter-spacing:.12em}
+#reader button,#jump{font:inherit;color:inherit;border:1px solid #48371230;background:transparent;padding:8px 14px;border-radius:30px;white-space:nowrap}
+#reader button:hover,#reader button:focus-visible{background:#ffe195;transform:none}
+#reader button:disabled{opacity:.34}
+#sheet{position:relative;overflow:auto;display:flex;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y pinch-zoom;cursor:zoom-in}
+#sheet.large{cursor:grab;touch-action:pan-x pan-y pinch-zoom}
+#sheet.large:active{cursor:grabbing}
+#paperStack{flex:none;margin:auto;display:grid;gap:10px}
+.leaf{position:relative;overflow:hidden;background:white;box-shadow:0 5px 20px #3e362315}
+.leaf img{position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
+.pair .leaf img{width:200%}
+.pair .leaf:last-child img{left:-100%}
+#paperStack:not(.pair) .leaf:last-child{display:none}
+#bar{justify-content:center;border-top:1px solid #44392017;min-height:62px}
+#bar output{font:15px Georgia;letter-spacing:.05em;min-width:94px;text-align:center}
+#bar #next{background:#ffdb74;border-color:transparent}
+#bar #layout{margin-left:2vw}
+#reader #plus,#reader #minus{width:34px;padding:0;height:34px;font-size:18px}
+#loadMsg{position:absolute;top:48%;left:50%;translate:-50% -50%;font-size:14px;background:#fff9eb;padding:10px 18px;border-radius:22px}
+#loadMsg:empty{display:none}
+@media(max-width:690px){
+ #coverNav{gap:10px}#portfolio #coverNav button{font-size:12px}#coverNav #read:before{margin-right:4px}
+ #pageTop strong{display:none}#bar,#pageTop{gap:5px;font-size:12px;min-height:50px}
+ #reader button,#jump{padding:8px}#bar output{min-width:66px;font-size:12px}
+ #bar #layout{margin-left:0}#reader #minus,#reader #plus{width:29px;height:29px}
+}
+</style>
+<dialog id="portfolio" aria-label="SUN HAOJIA作品集">
+ <canvas id="dust" aria-label="PORTFOLIO 作品集 OF SUN HAOJIA 2026"></canvas>
+ <div id="coverNav">
+  <button id="closeBook"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回工作台</button>
+  <button id="read" aria-label="阅读作品集">阅读作品集<svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+ </div>
+ <iframe id="reader" title="嘉 House 作品集" hidden style="width:100%;height:100%;border:0;position:absolute;inset:0"></iframe>
+</dialog>
+
+<header>
+<button id="brand" aria-label="「嘉」House，回到初始视角" title="回到初始视角">
+<svg class="cabinIcon" viewBox="0 0 54 48"><path d="M2 34 23 8l20 26M10 25v16h28V28M17 41V27l6-7 6 7v14M4 41h46M38 25l6-9 8 12h-4l5 7H41m5 0v6"/><circle cx="36" cy="9" r="5"/></svg>
+<span>「嘉」House</span></button>
+<section id="weather" aria-label="小屋环境">
+<div role="group" aria-label="时段">
+<button data-time="0" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.6"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>白天</button>
+<button data-time="1" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1 15h22M5 15a7 7 0 0114 0M5 18h14M9 21h6M12 2v3M3 6l2 2M21 6l-2 2"/></svg>夕阳</button>
+<button data-time="2" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20.8 14.1A9.5 9.5 0 019.9 3.2a9.5 9.5 0 1010.9 10.9Z"/></svg>夜晚</button>
+</div>
+<div role="group" aria-label="四季">
+<button data-season="0" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 22v-7C12 6 17 4 22 4c0 6-3 10-10 11C5 15 2 11 2 7c5 0 9 2 10 8Z"/></svg>春</button>
+<button data-season="1" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 18C0 5 15 6 21 2c0 12-5 20-17 16ZM2 21 16 9"/></svg>夏</button>
+<button data-season="2" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 22v-6C6 14 3 10 2 5c4-2 7-3 10 1 3-4 6-3 10-1-1 5-4 9-10 11ZM12 16 7 7m5 9 5-9"/></svg>秋</button>
+<button data-season="3" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 1v22M3 6.5l18 11m0-11-18 11M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4M18 19l-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1"/></svg>冬</button>
+</div>
+</section>
+<div id="daylight" role="group" aria-label="室内时段"><button data-light="day"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.6"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>白天</button><button data-light="night"><svg viewBox="0 0 24 24"><path d="M20.8 14.1A9.5 9.5 0 019.9 3.2a9.5 9.5 0 1010.9 10.9Z"/></svg>夜晚</button></div><button id="back"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回屋外</button>
+<nav><button id="sound" title="环境音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-15v18m5-14v10m5-7v4" stroke-width="2"/></svg></button>
+<button id="full" title="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></nav></header>
+<footer><section id="steps"><span id="number">01</span><div><button class="on" title="俯瞰小屋"></button><button title="正面视角"></button><button title="进入室内"></button></div>03</section>
+<div id="entryActions"><button id="replayHi" title="重新观看 Hi~ 开场"><svg viewBox="0 0 24 24"><path d="M22 12H3m7-7-7 7 7 7"/></svg>前一页</button><button id="enter">进入小屋<svg viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button></div>
+<div id="hint"><svg viewBox="0 0 32 32"><path d="M12 23C-3 21 1 12 10 11m12 0c10 2 12 11-4 12l4-4m-4 4 4 4M16 4v12m-4-8 4-4 4 4"/></svg>左右拖动旋转</div></footer><div id="glow" aria-hidden="true"></div><div id="help" role="tooltip"></div>
+
+<script>
+(()=>{
+ const lite=()=>location.replace('./mobile.html')
+ if(/MicroMessenger/i.test(navigator.userAgent)&&!location.hash&&location.search!=='?interactive=1'){lite();return}
+ let gl
+ try{gl=document.querySelector('canvas').getContext('webgl2',{alpha:true,antialias:true})}catch{}
+ if(!gl){lite();return}
+ gl.canvas.addEventListener('webglcontextlost',lite,{once:true})
+ let timeout
+ function failed(e){if(!loaded && e.filename && e.filename.includes('cabin.js'))lite()}
+ window.addEventListener('error',failed)
+
+ const panel=document.getElementById('hello'),still=document.getElementById('helloStill')
+ const direct=/^#(house|cover|about|pages|end|p[0-9]+)$/.test(location.hash)
+ const src='./cabin.js?v=53',type='text/javascript'
+ const preload=document.createElement('link')
+ preload.rel=type==='module'?'modulepreload':'preload'
+ preload.as='script';preload.href=src;document.head.append(preload)
+ let loaded=false,started=false,run=0
+ function cabin(){
+  if(started)return
+  started=true
+  timeout=setTimeout(lite,16000)
+  const script=document.createElement('script')
+  script.type=type;script.src=src
+  script.onerror=lite
+  script.onload=()=>{clearTimeout(timeout);window.removeEventListener('error',failed);loaded=true;still.classList.add('ready');setTimeout(()=>still.remove(),500)}
+  document.body.append(script)
+ }
+ function play(){
+  const current=++run
+  panel.classList.remove('write','reveal')
+  if(!panel.isConnected)document.body.prepend(panel)
+  if(document.hidden)return
+  let previous=0,elapsed=0,readyTime=0
+  function tick(now){
+   if(current!==run||document.hidden||!panel.isConnected)return
+   if(!previous)panel.classList.add('write')
+   const delta=previous?Math.min(now-previous,100):0
+   previous=now
+   elapsed+=delta
+   if(elapsed>=1900)cabin()
+   if(loaded)readyTime+=delta
+   if(elapsed>=3600&&readyTime>=500)panel.classList.add('reveal')
+   else requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(()=>requestAnimationFrame(tick))
+ }
+ panel.addEventListener('animationend',e=>{
+  if(e.target===panel&&panel.classList.contains('reveal'))panel.remove()
+ })
+ document.addEventListener('visibilitychange',()=>{if(panel.isConnected)play()})
+ document.getElementById('replayHi').onclick=play
+ if(direct){still.remove();panel.remove();cabin()}else play()
+})()
+</script></body></html>
