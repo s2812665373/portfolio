@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>碗莲入梦 · 个人探索 06.01</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#27190f;color:#fff3d8;font:14px/1.6 "Songti SC","Noto Serif CJK SC",serif;--light:#ffda90;--g:3.5vw}
+body:before,body:after{content:'';position:fixed;inset:-8%;background:center/cover url(1.jpg);filter:blur(46px) brightness(.32) saturate(.8);z-index:-2}
+body:after{background:linear-gradient(160deg,#201441bb,#0b2047ca);opacity:0;transition:opacity 2s;z-index:-1}
+.night:after{opacity:1}.night{--light:#c5e2ff}
+main{position:absolute;inset:0;margin:auto;width:min(100vw,75.09328dvh);aspect-ratio:1610/2144;box-shadow:0 0 65px #10080155;animation:arrive 2.7s ease-out;touch-action:none;background:center/contain url(1.jpg);overflow:hidden}
+@keyframes arrive{from{scale:.935;opacity:.3}}
+canvas{position:absolute;width:100%;height:100%;pointer-events:none}
+a,button{font:inherit;color:inherit;background:none;border:0;text-decoration:none;cursor:pointer;transition:.35s;padding:0;display:inline-block}
+button:hover,a:hover,summary:hover{color:var(--light);scale:1.055}
+header,aside,footer,.modes,.tip,details{position:fixed;z-index:3}
+header,aside,details{left:var(--g)}header,.modes{top:5vh}
+header{letter-spacing:.1em;color:#fff5def0}aside{top:26vh;pointer-events:none}
+small{font:italic 17px Georgia;color:var(--light);letter-spacing:.1em}
+h1{font-weight:400;letter-spacing:.15em;font-size:min(3.4vw,58px);margin:14px 0 3px}
+i{font:italic min(1.22vw,20px) Georgia;opacity:.84}
+.modes,.tip,footer{right:var(--g)}.modes{display:flex;gap:4px;align-items:center;background:#140f133d;border:1px solid #fff2;border-radius:32px;padding:4px;backdrop-filter:blur(12px);font-size:13px}
+.modes button{padding:7px 11px;border-radius:30px}.modes [aria-pressed=true]{color:#352b1b;background:var(--light)}
+#sound{display:flex;align-items:center;gap:2px;height:34px}b{display:block;width:2px;height:4px;background:currentColor;border-radius:4px}.live b{animation:eq .85s ease infinite alternate}.live b:nth-child(2n){animation-delay:-.6s}.live b:nth-child(3){animation-delay:-.25s;height:10px}@keyframes eq{to{height:16px}}
+footer,details{bottom:5vh}footer{display:flex;gap:2vw}summary{list-style:none;cursor:pointer;letter-spacing:.12em}summary::-webkit-details-marker{display:none}summary:before{content:'＋　';color:var(--light)}details[open] summary:before{content:'−　'}
+p{position:absolute;bottom:99%;margin:0;max-height:74dvh;overflow:auto;overscroll-behavior:contain;width:min(380px,90vw);background:#211c19e8;padding:21px 24px;border-radius:14px;line-height:2.05;backdrop-filter:blur(14px);animation:arrive .5s}
+.tip{bottom:14vh;font-size:12px;text-align:right;color:#fff4ddd4;line-height:2;letter-spacing:.08em;pointer-events:none}
+output{position:absolute;left:50%;top:33%;transform:translate(-50%,6px);background:#201812bf;padding:9px 17px;border-radius:30px;color:white;opacity:0;transition:.4s;white-space:nowrap;pointer-events:none;font-size:clamp(11px,1.6vh,16px)}
+output.show{opacity:1;transform:translate(-50%,0)}
+.hit{position:absolute;opacity:0;pointer-events:none}.hit:focus-visible{opacity:1;outline:1px dashed gold;border-radius:50%}
+@media(max-aspect-ratio: 13/10){
+header,.modes{top:2.1dvh}header,footer,details,.tip,aside{text-shadow:0 1px 5px #17110e,0 1px 12px #17110e}
+aside{top:8dvh}small{font-size:12px}h1{font-size:24px;margin:0}i{font-size:13px}.tip{bottom:8dvh;font-size:11px}footer,details{bottom:2.2dvh}footer{gap:16px}.modes button{padding:5px 8px}.modes{font-size:12px}body{font-size:13px}
+}
+@media(max-aspect-ratio: 3/4){aside{top:calc((100dvh - 133.17vw)*.28 + 1vh)}aside small{display:none}h1{font-size:min(3.2vh,28px)}.tip{bottom:calc((100dvh - 133.17vw)*.25);line-height:1.65}.tip br{display:none}}
+@media(max-height:530px) and (orientation:landscape){.modes{font-size:11px;gap:0}.modes button{padding:4px 6px}body{font-size:12px}.tip{bottom:18vh}}
+@media(prefers-reduced-motion:reduce){main,.live b{animation:none}}
+</style>
+<main aria-label="碗莲入梦，睡在荷叶上的女孩"><canvas></canvas><canvas></canvas><output aria-live="polite"></output>
+<button class="hit" style="inset:8% 35% 65% 30%" aria-label="莲花"></button><button class="hit" style="inset:41% 15% 38% 55%" aria-label="女孩"></button></main>
+<header><a href="index.html?v=36">←　个人探索</a></header>
+<aside><small>06　/　01</small><h1>碗莲入梦</h1><i>Dreaming Among Lotus Leaves</i></aside>
+<div class="modes"><button aria-pressed="true">☀ 午后入梦</button><button aria-pressed="false">☾ 月下听莲</button><button id="sound" aria-label="开启环境音" title="开启环境音"><b></b><b></b><b></b><b></b><b></b></button></div>
+<div class="tip">轻划水面，拨动荷叶　<br>点一点红莲与熟睡的女孩</div>
+<details><summary>创作手记</summary><p>以碗莲为舟，以夏日为梦。透过微缩的视角，将日常生活中的一隅幻化为童话般的自然空间。女孩枕着荷叶安然入睡，光影在花叶间流转，现实与想象的边界也渐渐消融。<br><br>该插画以“古典园林美学”为核心，以“碗莲”这一微观载体作为视觉中心主体，通过传统与现代交融的艺术语言，以独特的园林符号构筑眼中的微观园林意境。微淡处的花窗剪影以及窗边的洒下的暖阳，虚实相生，构成独特的空间纵深感，以园林语境构建出自由秘境，在方寸间延续“芥子纳须弥”的东方空间观，使传统园林文化在当代语境中获得诗意重生。</p></details>
+<footer><a href="index.html?v=36#pumpkin">← 上一件</a><a href="mountain.html?v=36">下一件 →</a></footer>
+<script src="lotus.js"></script></html>
