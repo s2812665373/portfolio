@@ -1,0 +1,59 @@
+@font-face{font-family:Summer;src:url(summer.ttf);font-display:swap}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#1c352a;color:#fff9db;font:14px/1.65 "Songti SC","Noto Serif CJK SC",serif;--gap:4vw;--gold:#ffda8a}
+.garden,.garden:before,.garden:after{content:"";position:fixed;inset:0;pointer-events:none}
+.garden:before{inset:-12%;background:center 37%/cover url(3.jpg);filter:blur(42px) saturate(.9);opacity:.65}
+.garden:after{background:linear-gradient(90deg,#102c24aa,transparent 45%,transparent 65%,#1838204a),linear-gradient(0deg,#0c241fad,transparent 30%,transparent 78%,#11241642)}
+canvas,img{width:100%;height:100%;position:absolute;inset:0;display:block;pointer-events:none}
+main{position:absolute;inset:0;margin:auto;width:min(100vw,70.68273dvh);aspect-ratio:1056/1494;box-shadow:0 0 80px #0c271f66;isolation:isolate;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+main img{filter:brightness(.38) sepia(.35)}
+header,footer,nav,button{display:flex;align-items:center}
+header,footer{position:fixed;left:var(--gap);right:var(--gap);justify-content:space-between;pointer-events:none}
+header{top:4.8dvh}footer{bottom:5.2dvh}nav{gap:2.2vw}
+button,a{font:inherit;background:none;text-decoration:none;border:0;cursor:pointer;color:inherit;padding:0;transition:.35s;pointer-events:auto;letter-spacing:.06em}
+button:hover,a:hover{scale:1.06;color:var(--gold)}button:focus-visible,a:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+#sound{gap:9px;padding:6px 14px;border-radius:22px;border:1px solid #fbf6db50;background:#1a331e37;font-size:12px}
+#sound:not(.live) svg{opacity:.65;transform:scaleY(.34)}#sound svg{transition:transform .4s}
+aside,#guide{pointer-events:none;position:absolute}
+aside{top:25%;left:var(--gap);text-shadow:0 2px 12px #12322177}
+.number{font:italic 18px Georgia;display:flex;gap:10px;align-items:center;color:var(--gold)}
+em{width:28px;height:1px;background:currentColor;opacity:.65}
+h1{font:normal min(4vw,7.7vh)/1.28 Summer,cursive;margin:24px 0 14px -.06em;rotate:-3deg;transform-origin:left}
+h1 span{display:inline-block;animation:ink .5s var(--delay) both}
+@keyframes ink{from{clip-path:polygon(0 0,0 0,0 0,0 0);opacity:0;translate:0 3px}to{clip-path:polygon(-10% -10%,180% -10%,90% 130%,-10% 130%);opacity:1}}
+i{font:italic clamp(15px,1.35vw,22px) Georgia;display:block;color:#ffe8b5}
+.subtitle{letter-spacing:.18em;font-size:12px;margin-top:9px;opacity:.8}
+#guide{right:var(--gap);bottom:17%;display:grid;justify-items:end;color:#fff0c6;font-size:13px;letter-spacing:.14em;animation:hint .8s 2.5s backwards}
+@keyframes hint{from{opacity:0}}
+#guide svg{margin-bottom:6px;animation:wave 4s infinite alternate ease-in-out}
+@keyframes wave{to{translate:-10px -6px;rotate:-6deg}}
+#notes{pointer-events:auto;position:relative}
+#paper{position:absolute;bottom:100%;width:min(350px,89vw);padding-bottom:12px;visibility:hidden;opacity:0;translate:0 10px;transition:.35s}
+.open #paper{visibility:visible;opacity:1;translate:none}
+article{background:#fffbeeec;color:#324235;backdrop-filter:blur(10px);padding:24px 26px;line-height:2;border-radius:3px;box-shadow:0 12px 36px #10231240;max-height:74dvh;overflow:auto}
+strong{font:26px Summer}article i{font-size:14px;color:#956435}article p:last-child{margin-bottom:0}
+.touch{position:absolute;height:max(6%,35px);width:max(8%,35px);translate:-50% -50%;border-radius:50%;pointer-events:none}
+output{position:absolute;top:57%;left:6%;font:clamp(19px,3.4dvh,38px)/1.52 Summer;color:#fff4c1;text-shadow:0 1px 8px #152f23,0 0 22px #423714;rotate:-3deg;opacity:0;transition:opacity .6s,translate .6s;translate:0 9px;pointer-events:none}
+output.show{opacity:1;translate:none}
+@media(max-aspect-ratio:13/10){aside,footer,header,#guide{text-shadow:0 1px 8px #122517,0 1px 4px #122517}h1{font-size:3.8vw}.subtitle{font-size:10px}aside{top:18%}i{font-size:13px}}
+@media(max-aspect-ratio:1/1){header{top:2dvh}footer{bottom:2dvh}body{font-size:12px}aside{top:8dvh}.number{font-size:13px;gap:6px}.number em{width:14px}h1{font-size:clamp(23px,5vw,35px);margin:4px 0}#guide{font-size:11px;bottom:9dvh}#guide svg{width:58px}.subtitle{margin-top:4px}nav{gap:16px}}
+@media(max-aspect-ratio:71/100){main{width:min(100vw,57dvh)}aside{top:calc((100dvh - min(141.48vw,80.66dvh)) / 2 + 2dvh);left:5vw}h1 br{display:none}h1{font-size:min(6.6vw,3.8vh);rotate:-2deg}.number{display:none}.subtitle{display:none}#guide{bottom:calc((100dvh - min(141.48vw,80.66dvh)) / 2 + 2dvh)}output{font-size:5vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.garden canvas{animation:breeze 11s ease-in-out infinite alternate;transform-origin:top right}
+@keyframes breeze{from{transform:scale(1.025) rotate(.45deg)}to{transform:scale(1.06) rotate(-.65deg)}}
+@media(max-aspect-ratio:1/2){
+ aside{top:calc((100dvh - 141.48vw) / 2 - 9dvh)}
+ #guide{bottom:calc((100dvh - 141.48vw) / 2 - 7.8dvh);display:flex;align-items:center;gap:10px}
+ #guide svg{margin:0}
+}
+@media(min-aspect-ratio:100/99) and (max-aspect-ratio:13/10){
+ h1{font-size:3.42vw}#guide{font-size:10px;letter-spacing:0}aside{left:2.3vw}
+}
+@media(orientation:landscape) and (max-height:490px){
+ body{font-size:11px}.number{font-size:13px}h1{margin:12px 0 6px}i{font-size:13px}.subtitle{font-size:10px}#guide{font-size:10px}#guide svg{width:55px}
+}
+article{text-shadow:none}article strong{display:block}
+#paper article strong,#paper article i{display:block;text-align:left;padding:0;margin:0;line-height:1.24}
+#paper article i{margin-top:12px}
+
+h1{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:500;letter-spacing:.13em;rotate:none;transform:none;text-shadow:none;line-height:1.32}
+@media(min-width:901px){h1{font-size:min(3.25vw,6vh,56px)}}
