@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>山月入座 · Mountains and Moonlight</title><link rel="icon" href="data:,"><link rel="stylesheet" href="mountain.css">
+<body>
+<header><a href="index.html?v=36">←　个人探索</a><div class="title"><small>06 / 02</small><h1>山月入座</h1><i>Mountains and Moonlight</i><span>东方山水意象家具设计</span></div>
+<nav><button data-t="6">晨光</button><button data-t="16" class="on">午后</button><button data-t="19">暮色</button><button id="sound" aria-label="环境音" title="环境音"><svg viewBox="0 0 24 20" width="22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 9v3m5-7v10m5-13v16m5-12v8m5-6v4"/></svg></button></nav></header>
+<main>
+<svg id="room" viewBox="0 0 960 645" xmlns="http://www.w3.org/2000/svg" aria-label="午后茶室，点击座椅与茶几查看模型">
+<defs>
+<linearGradient id="sun"><stop stop-color="#ffd282" stop-opacity="0"/><stop offset=".62" stop-color="#ffe6aa" stop-opacity=".6"/><stop offset="1" stop-color="#ffdc87" stop-opacity="0"/></linearGradient>
+<radialGradient id="lamp"><stop stop-color="#ffa444"/><stop offset="1" stop-color="#ffab44" stop-opacity="0"/></radialGradient>
+<linearGradient id="pot"><stop stop-color="#684231"/><stop offset=".32" stop-color="#b87448"/><stop offset=".71" stop-color="#753d2c"/><stop offset="1" stop-color="#3c251f"/></linearGradient>
+<image id="original" href="2.jpg" width="960" height="645" preserveAspectRatio="none"/>
+<clipPath id="floor"><path d="M0 404H960V645H0Z"/></clipPath>
+<clipPath id="pine"><path d="M387 209Q423 126 496 136L549 159 581 213 563 249 518 235 474 204 435 236 389 229Z"/></clipPath>
+</defs>
+<g id="scene">
+<use href="#original"/>
+<g clip-path="url(#pine)" id="branches"><use href="#original"/></g>
+<g id="shade" opacity=".16" fill="#432b21"></g>
+<g clip-path="url(#floor)"><g id="bars" fill="#25161b" opacity="0"></g><g id="baseShadows" fill="#211a20" opacity="0"><ellipse cx="475" cy="552" rx="223" ry="42"/><ellipse cx="144" cy="518" rx="111" ry="56"/><ellipse cx="838" cy="518" rx="110" ry="58"/></g></g>
+<rect id="tone" width="960" height="645" opacity="0"/>
+<g id="lamps" fill="url(#lamp)" opacity="0" style="mix-blend-mode:screen"><ellipse cx="480" cy="310" rx="187" ry="157"/><ellipse cx="135" cy="254" rx="143" ry="189"/><ellipse cx="814" cy="303" rx="155" ry="175"/></g>
+<path id="beam" d="M329 0H705L323 645H-90Z" fill="url(#sun)" style="mix-blend-mode:screen"/>
+<g id="dust" fill="#ffe1a1"></g>
+</g>
+<g id="objects"></g><g id="lattice" pointer-events="none"></g>
+<g id="service" transform="translate(476 449)" aria-label="请君品茶">
+<ellipse cy="7" rx="69" ry="12" fill="#29161255"/>
+<g id="kettle" fill="url(#pot)" role="button" aria-label="点击茶壶倒茶">
+<path d="M-42 -5C-83 -18 -56 -40 -37 -23" fill="none" stroke="#6f3928" stroke-width="6"/>
+<path d="M-11 -18Q0 -15 6 -29L13 -30Q10 -6 -10 -6Z"/>
+<ellipse cx="-26" cy="-12" rx="24" ry="15"/><ellipse cx="-26" cy="-26" rx="15" ry="4"/><circle cx="-26" cy="-31" r="4"/>
+</g>
+<path id="stream" d="M31 -57Q36 -33 36 -5" stroke="#c68038" stroke-width="2" fill="none"/>
+<path d="M23 -6Q23 10 36 9Q48 9 49 -6" fill="#ebe1cb"/><ellipse cx="36" cy="-6" rx="13" ry="4" fill="#c4ae94"/><ellipse id="liquid" cx="36" cy="-6" rx="11" ry="3" fill="#b97635"/>
+<g id="steam" fill="none" stroke="#fff9eb" stroke-width="1.6"></g></g>
+</svg>
+<button id="invite" hidden>坐下来，喝杯茶吧。</button><output hidden></output>
+</main>
+<footer><div class="actions"><button id="look">家具赏析</button><button id="idea">设计构思</button><button id="light">光影流转</button></div>
+<div class="time"><span>06:00</span><input aria-label="日照时间" type="range" min="360" max="1140" step="1" value="960"><span>19:00</span><time>16:00</time></div>
+<div class="links"><a href="lotus.html?v=35">← 上一件</a><a href="summer.html?v=38">下一件 →</a></div></footer>
+<dialog><button class="close" aria-label="关闭">×</button><section></section></dialog><script src="furniture.js"></script><script src="mountain.js"></script></body></html>
